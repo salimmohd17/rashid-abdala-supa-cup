@@ -1,0 +1,580 @@
+import { useEffect, useState } from "react";
+import { Navigate, NavLink, useParams } from "react-router-dom";
+import {
+  FaArrowLeft,
+  FaCalendarAlt,
+  FaClock,
+  FaMapMarkerAlt,
+  FaTrophy,
+} from "react-icons/fa";
+import { motion } from "framer-motion";
+
+import { fixtures } from "../../../data";
+import { TeamLogo } from "../../Shared";
+
+export const MatchDetails = () => {
+  const { id } = useParams();
+
+  const currentIndex = fixtures.findIndex(
+    (match) => match.id === Number(id)
+  );
+
+  if (currentIndex === -1) {
+    return <Navigate to="/matches/fixtures" replace />;
+  }
+
+  const fixture = fixtures[currentIndex];
+  const [timeLeft, setTimeLeft] = useState({
+  days: 0,
+  hours: 0,
+  minutes: 0,
+  seconds: 0,
+});
+
+
+useEffect(() => {
+
+  const targetDate = new Date(
+  fixture.datetime
+).getTime();
+
+
+  const timer = setInterval(() => {
+
+    const now = new Date().getTime();
+
+    const difference = targetDate - now;
+
+
+    if (difference <= 0) {
+
+      clearInterval(timer);
+
+      setTimeLeft({
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+      });
+
+      return;
+
+    }
+
+
+    setTimeLeft({
+
+      days: Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      ),
+
+      hours: Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      ),
+
+      minutes: Math.floor(
+        (difference / (1000 * 60)) % 60
+      ),
+
+      seconds: Math.floor(
+        (difference / 1000) % 60
+      ),
+
+    });
+
+
+  }, 1000);
+
+
+  return () => clearInterval(timer);
+
+
+}, [fixture]);
+const previousMatch =
+  currentIndex > 0
+    ? fixtures[currentIndex - 1]
+    : null;
+
+
+const nextMatch =
+  currentIndex < fixtures.length - 1
+    ? fixtures[currentIndex + 1]
+    : null;
+
+  return (
+    <main className="bg-slate-50">
+
+      {/* Hero */}
+
+      <motion.section
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 py-20 text-white"
+                >
+
+        <div className="absolute inset-0 opacity-10">
+          <div className="h-full w-full bg-[radial-gradient(circle_at_center,#f59e0b_1px,transparent_1px)] bg-[length:28px_28px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-6">
+
+          {/* Back */}
+
+          <NavLink
+            to="/matches/fixtures"
+            className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold backdrop-blur transition hover:bg-white/20"
+          >
+            <FaArrowLeft />
+            Back to Fixtures
+          </NavLink>
+
+          {/* Stage */}
+
+          <div className="mt-8 text-center">
+
+            <span className="inline-flex rounded-full bg-amber-500 px-5 py-2 text-sm font-bold uppercase tracking-wider">
+
+              {fixture.stage}
+
+            </span>
+
+          </div>
+
+          {/* Teams */}
+
+          <div className="mt-14 grid items-center gap-10 lg:grid-cols-3">
+
+            {/* Team One */}
+
+            <div className="text-center">
+
+              <TeamLogo
+                src={fixture.teamOne.logo}
+                alt={fixture.teamOne.name}
+              />
+
+              <h2 className="mt-6 text-4xl font-black">
+                {fixture.teamOne.name}
+              </h2>
+
+            </div>
+
+            {/* VS */}
+
+            <div className="text-center">
+
+              <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-3xl font-black text-amber-500 shadow-2xl">
+
+                VS
+
+              </div>
+
+              <span className="mt-8 inline-block rounded-full bg-green-500 px-6 py-2 font-bold">
+
+                {fixture.status}
+
+              </span>
+
+            </div>
+
+            {/* Team Two */}
+
+            <div className="text-center">
+
+              <TeamLogo
+                src={fixture.teamTwo.logo}
+                alt={fixture.teamTwo.name}
+              />
+
+              <h2 className="mt-6 text-4xl font-black">
+                {fixture.teamTwo.name}
+              </h2>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </motion.section>
+
+      {/* Match Information */}
+
+      <section className="-mt-12 relative z-10">
+
+        <div className="mx-auto max-w-7xl px-6">
+
+          <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="grid gap-6 rounded-3xl bg-white p-8 shadow-2xl md:grid-cols-2 lg:grid-cols-4"
+                >
+            <div className="flex items-center gap-4">
+
+              <FaCalendarAlt className="text-2xl text-amber-500" />
+
+              <div>
+
+                <p className="text-sm text-slate-500">
+                  Date
+                </p>
+
+                <h3 className="font-bold">
+                  {fixture.date}
+                </h3>
+
+              </div>
+
+            </div>
+
+            <div className="flex items-center gap-4">
+
+              <FaClock className="text-2xl text-amber-500" />
+
+              <div>
+
+                <p className="text-sm text-slate-500">
+                  Kick Off
+                </p>
+
+                <h3 className="font-bold">
+                  {fixture.time}
+                </h3>
+
+              </div>
+
+            </div>
+
+            <div className="flex items-center gap-4">
+
+              <FaMapMarkerAlt className="text-2xl text-amber-500" />
+
+              <div>
+
+                <p className="text-sm text-slate-500">
+                  Venue
+                </p>
+
+                <h3 className="font-bold">
+                  {fixture.venue}
+                </h3>
+
+              </div>
+
+            </div>
+
+            <div className="flex items-center gap-4">
+
+              <FaTrophy className="text-2xl text-amber-500" />
+
+              <div>
+
+                <p className="text-sm text-slate-500">
+                  Competition
+                </p>
+
+                <h3 className="font-bold">
+                  Rashid Abdalla Super Cup
+                </h3>
+
+              </div>
+
+            </div>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+            {/* Countdown */}
+
+      <section className="py-16">
+
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="rounded-3xl bg-gradient-to-r from-amber-500 to-orange-500 p-10 text-center text-white shadow-xl">
+
+            <p className="text-lg font-semibold uppercase tracking-widest">
+              Match Starts In
+            </p>
+
+            <div className="mt-8 grid grid-cols-4 gap-5">
+
+              <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
+
+                <h2 className="text-5xl font-black">
+                  {timeLeft.days}
+                </h2>
+
+                <p className="mt-2 uppercase tracking-wider">
+                  Days
+                </p>
+
+              </div>
+
+              <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
+
+                <h2 className="text-5xl font-black">
+                   {timeLeft.hours}
+                </h2>
+
+                <p className="mt-2 uppercase tracking-wider">
+                  Hours
+                </p>
+
+              </div>
+
+              <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
+
+                <h2 className="text-5xl font-black">
+                 {timeLeft.minutes}
+                </h2>
+
+                <p className="mt-2 uppercase tracking-wider">
+                  Minutes
+                </p>
+
+              </div>
+
+              <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
+
+                <h2 className="text-5xl font-black">
+                  {timeLeft.seconds}
+                </h2>
+
+                <p className="mt-2 uppercase tracking-wider">
+                  Seconds
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* Preview */}
+
+      <section className="pb-20">
+
+        <div className="mx-auto max-w-7xl px-6">
+
+          <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="grid gap-8 lg:grid-cols-2"
+                >
+                            {/* Match Preview */}
+
+            <div className="rounded-3xl bg-white p-10 shadow-lg">
+
+              <h2 className="mb-6 text-3xl font-bold text-slate-900">
+                Match Preview
+              </h2>
+
+              <p className="leading-9 text-slate-600">
+                  {fixture.preview}
+
+              </p>
+
+            </div>
+
+            {/* Quick Facts */}
+
+            <div className="rounded-3xl bg-white p-10 shadow-lg">
+
+              <h2 className="mb-6 text-3xl font-bold text-slate-900">
+                Quick Facts
+              </h2>
+
+              <div className="space-y-5">
+
+                <div className="flex justify-between border-b pb-4">
+
+                  <span className="text-slate-500">
+                    Competition
+                  </span>
+
+                  <span className="font-semibold">
+                    Rashid Abdalla Super Cup
+                  </span>
+
+                </div>
+
+                <div className="flex justify-between border-b pb-4">
+
+                  <span className="text-slate-500">
+                    Stage
+                  </span>
+
+                  <span className="font-semibold">
+                    {fixture.stage}
+                  </span>
+
+                </div>
+
+                <div className="flex justify-between border-b pb-4">
+
+                  <span className="text-slate-500">
+                    Status
+                  </span>
+
+                  <span className="font-semibold text-green-600">
+                    {fixture.status}
+                  </span>
+
+                </div>
+
+                <div className="flex justify-between">
+
+                  <span className="text-slate-500">
+                    Venue
+                  </span>
+
+                  <span className="font-semibold">
+                    {fixture.venue}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </motion.div>
+
+        </div>
+
+      </section>
+      {/* Match Navigation */}
+
+<section className="pb-20">
+
+  <div className="mx-auto max-w-7xl px-6 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-xl">
+
+    <h2 className="mb-8 text-center text-3xl font-bold text-slate-900">
+      Match Navigation
+    </h2>
+
+
+    <div className="grid gap-6 md:grid-cols-2">
+
+
+      {/* Previous */}
+
+      {previousMatch && (
+
+        <NavLink
+          to={`/matches/details/${previousMatch.id}`}
+          className="group rounded-3xl bg-white p-6 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+        >
+
+          <div className="flex items-center justify-between">
+
+            <div>
+
+              <p className="text-sm font-semibold uppercase text-slate-400">
+                Previous Match
+              </p>
+
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                {previousMatch.teamOne.name}
+              </h3>
+
+              <p className="font-semibold text-amber-500">
+                VS
+              </p>
+
+              <h3 className="text-xl font-bold text-slate-900">
+                {previousMatch.teamTwo.name}
+              </h3>
+
+            </div>
+
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-2xl transition group-hover:bg-amber-500 group-hover:text-white">
+
+              ←
+
+            </div>
+
+
+          </div>
+
+
+        </NavLink>
+
+      )}
+
+
+
+      {/* Next */}
+
+      {nextMatch && (
+
+        <NavLink
+          to={`/matches/details/${nextMatch.id}`}
+          className="group rounded-3xl bg-white p-6 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+        >
+
+          <div className="flex items-center justify-between">
+
+
+            <div>
+
+              <p className="text-sm font-semibold uppercase text-slate-400">
+                Next Match
+              </p>
+
+
+              <h3 className="mt-3 text-xl font-bold text-slate-900">
+                {nextMatch.teamOne.name}
+              </h3>
+
+
+              <p className="font-semibold text-amber-500">
+                VS
+              </p>
+
+
+              <h3 className="text-xl font-bold text-slate-900">
+                {nextMatch.teamTwo.name}
+              </h3>
+
+
+            </div>
+
+
+
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-2xl text-amber-500 transition group-hover:bg-amber-500 group-hover:text-white">
+
+              →
+
+            </div>
+
+
+          </div>
+
+
+        </NavLink>
+
+      )}
+
+
+    </div>
+
+  </div>
+
+</section>
+</main>
+  );
+}
+      

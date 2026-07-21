@@ -1,16 +1,22 @@
-import{Outlet} from "react-router-dom"
-import { Navbar } from "../../Components/layout/Navbars"
-import {Footer} from "../../Components/layout/footer/Footer"
+import { Outlet } from "react-router-dom";
+
+import { Navbar } from "../../Components/layout/Navbars";
+import { Footer } from "../../Components/layout/footer";
+import { ProgressBar } from "../../Components/layout/Navbars";
+
 const PublicLayout = () => {
   return (
     <>
-    <Navbar/>
-      <main>
-        <Outlet/>
-      </main>
-      <Footer/>
-    </>
-  )
-}
+      <ProgressBar />
+      <Navbar />
 
-export default PublicLayout
+      <main>
+        <Outlet />
+      </main>
+
+      <Footer />
+    </>
+  );
+};
+
+export default PublicLayout;

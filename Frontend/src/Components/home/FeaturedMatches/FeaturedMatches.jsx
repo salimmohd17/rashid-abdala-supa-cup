@@ -1,41 +1,52 @@
-import { NavLink } from "react-router-dom";
-import { FaArrowRight } from "react-icons/fa";
-import { featuredMatches } from "../../../constants";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { FaArrowRight } from "react-icons/fa6";
+
+import { fixtures } from "../../../data/fixtures";
+
+import { SectionHeader } from "../../Shared";
 import { MatchCard } from ".";
 
 export const FeaturedMatches = () => {
+  const featuredFixtures = fixtures.slice(0, 3);
+
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
+    <motion.section
+      className="bg-slate-50 py-20"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 text-center">
-          <h2 className="text-4xl font-bold text-slate-900">
-            Featured Matches
-          </h2>
 
-          <p className="mt-4 text-lg text-slate-600">
-            Don't miss the next exciting fixtures in the Rashid Abdala Super Cup.
-          </p>
-        </div>
+        <SectionHeader
+          title="Featured Matches"
+          description="Catch the biggest upcoming fixtures of the Rashid Abdallah Super Cup and never miss the action."
+        />
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {featuredMatches.map((match) => (
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {featuredFixtures.map((match, index) => (
             <MatchCard
               key={match.id}
               match={match}
+              index={index}
             />
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <NavLink
+        <div className="mt-12 text-center">
+          <Link
             to="/matches/fixtures"
-            className="inline-flex items-center gap-2 rounded-lg border border-amber-400 px-6 py-3 font-semibold text-amber-500 transition-all duration-300 hover:bg-amber-400 hover:text-white"
+            className="group inline-flex items-center gap-3 rounded-xl bg-amber-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-amber-500/30 transition-all duration-300 hover:-translate-y-1 hover:bg-amber-600"
           >
             View All Fixtures
-            <FaArrowRight />
-          </NavLink>
+
+            <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
         </div>
+
       </div>
-    </section>
+    </motion.section>
   );
 };

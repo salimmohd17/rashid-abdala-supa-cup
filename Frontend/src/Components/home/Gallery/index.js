@@ -1,2 +1,3 @@
 export * from "./GalleryImage"
-export * from "./GalleryPreview"
+export * from "./GalleryPreview" 
+export * from "./GalleryPreviewCard" 

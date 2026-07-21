@@ -1,17 +1,32 @@
-import { HeroContent,HeroImage } from "."
+import { HeroContent, HeroImage, HeroSlider } from ".";
 
- export const Hero = () => {
+export const Hero = () => {
   return (
-    <section className="bg-slate-50">
-        <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-7xl items-center px-6 py-16">
-            <div className=" grid grid-cols-1 gap-12 items-center lg:grid-cols-2 w-full ">
-                <HeroContent/>
-                <HeroImage/>
+    <section className="relative overflow-hidden">
 
-            </div>
-      
-    </div>
+      {/* Background Slideshow */}
+      <HeroSlider />
+
+      {/* Decorative Blurred Shapes */}
+      <div className="absolute -left-32 top-20 h-80 w-80 rounded-full bg-amber-500/20 blur-3xl" />
+
+      <div className="absolute -right-32 bottom-20 h-96 w-96 rounded-full bg-green-500/10 blur-3xl" />
+
+      <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/5 blur-3xl" />
+
+      {/* Hero Content */}
+      <div className="relative z-10">
+        <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 pb-16">
+          <div className="grid w-full items-center gap-16 lg:grid-cols-2">
+
+            <HeroContent />
+
+            <HeroImage />
+
+          </div>
+        </div>
+      </div>
+
     </section>
-    
-  )
-}
+  );
+};

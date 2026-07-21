@@ -1,14 +1,13 @@
 import { NavLink } from "react-router-dom";
+import { FaChevronRight } from "react-icons/fa";
+
 import {
   publicNavLinks,
   tournamentLinks,
 } from "../../../constants";
 
 const headingClass =
-  "mb-5 text-xl font-semibold text-white";
-
-const linkClass =
-  "transition-colors duration-300 hover:text-amber-400";
+  "mb-5 text-lg font-bold text-white";
 
 const FooterLinkGroup = ({ title, links }) => {
   return (
@@ -22,8 +21,16 @@ const FooterLinkGroup = ({ title, links }) => {
           <li key={id}>
             <NavLink
               to={path}
-              className={linkClass}
+              className={({ isActive }) =>
+                `group inline-flex items-center gap-2 transition-colors duration-300 ${
+                  isActive
+                    ? "text-amber-400"
+                    : "text-slate-300 hover:text-amber-400"
+                }`
+              }
             >
+              <FaChevronRight className="text-[10px] transition-transform duration-300 group-hover:translate-x-1" />
+
               {name}
             </NavLink>
           </li>
@@ -35,7 +42,7 @@ const FooterLinkGroup = ({ title, links }) => {
 
 export const FooterLinks = () => {
   return (
-    <div className="grid grid-cols-2 gap-12 px-6 w-80 m-x-6">
+    <div className="grid grid-cols-2 gap-10">
       <FooterLinkGroup
         title="Quick Links"
         links={publicNavLinks}

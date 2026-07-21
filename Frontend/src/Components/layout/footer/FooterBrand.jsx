@@ -2,28 +2,37 @@ import logos from "../../../assets/images/logos.jpg";
 
 export const FooterBrand = () => {
   return (
-    <div>
+    <div className="max-w-sm">
+      {/* Logo */}
+
       <img
         src={logos}
-        alt="Rashid Abdala Super Cup"
-        className="mb-4 h-20 w-28 object-cover"
+        alt="Rashid Abdalla Super Cup Logo"
+        className="mb-5 h-20 w-auto object-contain transition-transform duration-300 hover:scale-105"
       />
 
-      <h2 className="text-2xl font-bold text-white">
-        Rashid Abdala
+      {/* Tournament Name */}
+
+      <h2 className="text-3xl font-bold leading-tight text-white">
+        Rashid Abdalla
       </h2>
 
-      <h3 className="mb-4 text-4xl font-bold text-amber-400">
+      <h3 className="text-3xl font-bold text-amber-400">
         Super Cup
       </h3>
 
-      <p className="leading-7 text-gray-400">
-        Sisemi kitu!!
+      {/* Motto */}
+
+      <p className="mt-5 italic text-slate-400">
+        “Sisemi Kitu!!”
       </p>
 
-      <p className="mt-4 leading-7 text-gray-300">
+      {/* Description */}
+
+      <p className="mt-5 leading-7 text-slate-300">
         A community football tournament dedicated to promoting
-        talent, unity, and sportsmanship across the country.
+        football talent, unity, and sportsmanship across Kwale
+        County while inspiring the next generation of players.
       </p>
     </div>
   );

@@ -1,9 +1,8 @@
+import { Gallery as GalleryPage } from "../../../Components/gallery"
 
 const Gallery = () => {
   return (
-    <div>
-      <h1>Gallery Page</h1>
-    </div>
+  <GalleryPage/>
   )
 }
 

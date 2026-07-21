@@ -1,9 +1,8 @@
+import { News as NewsComponent } from "../../../Components/news"
 
 const News = () => {
   return (
-    <div>
-      <h1>News Page</h1>
-    </div>
+    <NewsComponent/>
   )
 }
 

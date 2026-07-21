@@ -1,10 +1,7 @@
+import { Matches as MatchesPage } from "../../../Components/matches";
 
 const Matches = () => {
-  return (
-    <div>
-      <h1>Matches Page</h1>
-    </div>
-  )
-}
+  return <MatchesPage />;
+};
 
 export default Matches

@@ -1,0 +1,111 @@
+export const topScorers = [
+  {
+    id: 1,
+    player: "Rashid Mohamed",
+    photo: "/images/players/rashid.png",
+    position: "Forward",
+    team: "Ukunda FC",
+    logo: "/images/teams/ukunda.png",
+    matches: 5,
+    goals: 8,
+  },
+
+  {
+    id: 2,
+    player: "Ali Hassan",
+    photo: "/images/players/ali.png",
+    position: "Forward",
+    team: "Tiwi Stars",
+    logo: "/images/teams/tiwi.png",
+    matches: 5,
+    goals: 6,
+  },
+
+  {
+    id: 3,
+    player: "Omar Salim",
+    photo: "/images/players/omar.png",
+    position: "Forward",
+    team: "Kombani United",
+    logo: "/images/teams/kombani.png",
+    matches: 5,
+    goals: 5,
+  },
+
+  {
+    id: 4,
+    player: "Mohamed Said",
+    photo: "/images/players/mohamed.png",
+    position: "Forward",
+    team: "Diani United",
+    logo: "/images/teams/diani.png",
+    matches: 5,
+    goals: 4,
+  },
+
+  {
+    id: 5,
+    player: "John Mwangi",
+    photo: "/images/players/john.png",
+    position: "Midfielder",
+    team: "Msambweni FC",
+    logo: "/images/teams/msambweni.png",
+    matches: 5,
+    goals: 4,
+  },
+
+  {
+    id: 6,
+    player: "Abdi Omar",
+    photo: "/images/players/abdi.png",
+    position: "Forward",
+    team: "Waa FC",
+    logo: "/images/teams/waa.png",
+    matches: 5,
+    goals: 3,
+  },
+
+  {
+    id: 7,
+    player: "Issa Juma",
+    photo: "/images/players/issa.png",
+    position: "Winger",
+    team: "Ukunda FC",
+    logo: "/images/teams/ukunda.png",
+    matches: 5,
+    goals: 3,
+  },
+
+  {
+    id: 8,
+    player: "Ali Mwarabu",
+    photo: "/images/players/mwarabu.png",
+    position: "Forward",
+    team: "Tiwi Stars",
+    logo: "/images/teams/tiwi.png",
+    matches: 5,
+    goals: 2,
+  },
+
+  {
+    id: 9,
+    player: "Bakari Ali",
+    photo: "/images/players/bakari.png",
+    position: "Midfielder",
+    team: "Diani United",
+    logo: "/images/teams/diani.png",
+    matches: 5,
+    goals: 2,
+  },
+
+  {
+    id: 10,
+    player: "Hassan Suleiman",
+    photo: "/images/players/hassan.png",
+    position: "Striker",
+    team: "Kombani United",
+    logo: "/images/teams/kombani.png",
+    matches: 5,
+    goals: 2,
+  },
+];

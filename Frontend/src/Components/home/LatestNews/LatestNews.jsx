@@ -1,46 +1,48 @@
-import { NavLink } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 
-import { latestNews } from "../../../constants";
-import { NewsCard } from ".";
+import { news } from "../../../data/news";
+import { NewsGrid } from "../../news";
+import { SectionHeader } from "../../Shared";
 
 export const LatestNews = () => {
+  const latestNews = news
+    .filter((article) => article.home && article.published)
+    .slice(0, 3);
+
   return (
-    <section className="bg-slate-100 py-16">
+    <motion.section
+      className="bg-slate-50 py-20"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 text-center">
-          <h2 className="text-4xl font-bold text-slate-900">
-            Latest News
-          </h2>
+        {/* Section Header */}
+        <SectionHeader
+          title="Latest News"
+          description="Stay updated with the latest stories, announcements, match reports, and tournament highlights."
+        />
 
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
-            Stay updated with the latest announcements, match reports,
-            tournament news, and community stories from the Rashid Abdalla
-            Super Cup.
-          </p>
+        {/* News Grid */}
+        <div className="mt-12">
+          <NewsGrid articles={latestNews} compact />
         </div>
 
-        
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {latestNews.map((news) => (
-            <NewsCard
-              key={news.id}
-              news={news}
-            />
-          ))}
-        </div>
-
-     
+        {/* View All Button */}
         <div className="mt-12 flex justify-center">
-          <NavLink
+          <Link
             to="/news"
-            className="inline-flex items-center gap-2 rounded-lg border border-amber-500 px-6 py-3 font-semibold text-amber-500 transition-all duration-300 hover:bg-amber-500 hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-xl border border-amber-500 px-6 py-3 font-semibold text-amber-500 transition-all duration-300 hover:bg-amber-500 hover:text-white"
           >
             View All News
-            <FaArrowRight />
-          </NavLink>
+
+            <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };

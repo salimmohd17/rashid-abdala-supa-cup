@@ -1,1 +1,26 @@
 @import "tailwindcss";
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@keyframes sponsors {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-sponsors {
+  animation: sponsors 30s linear infinite;
+}
+
+.animate-sponsors:hover {
+  animation-play-state: paused;
+}

@@ -1,41 +1,50 @@
+import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import { LegacyCard } from "."
+
+import { LegacyCard } from ".";
 import { tournamentLegacy } from "../../../constants";
+import { SectionHeader } from "../../Shared";
+
 export const TournamentLegacy = () => {
   return (
-    <section className="bg-slate-50 py-20">
+    <motion.section
+      className="bg-slate-50 py-20"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+    >
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-12 text-center">
-          <h2 className="text-4xl font-bold text-slate-900">
-            Tournament Legacy
-          </h2>
+        {/* Section Header */}
+        <SectionHeader
+          title="Tournament Legacy"
+          description="Celebrating the champions who have shaped the legacy of the Rashid Abdalla Super Cup."
+        />
 
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
-           Celebrating the champions who have shaped
-           the legacy of the Rashid Abdalla Super Cup.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {tournamentLegacy.map((legacy) => (
+        {/* Legacy Cards */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {tournamentLegacy.map((legacy, index) => (
             <LegacyCard
               key={legacy.id}
               legacy={legacy}
+              index={index}
             />
           ))}
         </div>
 
+        {/* CTA */}
         <div className="mt-12 flex justify-center">
           <NavLink
             to="/about"
-            className="inline-flex items-center gap-2 rounded-lg border border-amber-400 px-6 py-3 font-semibold text-amber-500 transition-all duration-300 hover:bg-amber-400 hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-xl border border-amber-500 px-6 py-3 font-semibold text-amber-500 transition-all duration-300 hover:bg-amber-500 hover:text-white"
           >
-            View All History
-            <FaArrowRight />
+            View Tournament History
+
+            <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
           </NavLink>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };

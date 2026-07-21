@@ -12,6 +12,7 @@ import rashidFoundation from "../assets/images/sponsors/rashidfoundation.jpg";
 import shabiki from "../assets/images/sponsors/shabiki.png";
 import dreamline from "../assets/images/sponsors/dreamline.jpg";
 import safaricom from "../assets/images/sponsors/safaricom.png";
+import teamPlaceholder from "../assets/images/logos.jpg";
 
 export const heroContent = {
   badge: "Welcome to",
@@ -33,119 +34,122 @@ export const heroContent = {
     path: "/matches/results",
   },
 };
-import { FaUsers, FaFutbol, FaTrophy, FaFire, FaHandshake, FaBus, FaMobileAlt } from "react-icons/fa";
+
+
+export const heroSlides = [
+  {
+    id: 1,
+    image: gallery2,
+    alt: "Rashid Abdallah Super Cup Trophy",
+  },
+  {
+    id: 2,
+    image: gallery4,
+    alt: "Football Match",
+  },
+  {
+    id: 3,
+    image: gallery8,
+    alt: "Winning Team Celebration",
+  },
+  {
+    id: 4,
+    image: gallery9,
+    alt: "Fans Supporting Their Teams",
+  },
+];
+import { FaUsers, FaFutbol, FaTrophy, FaHandshake, FaBus, FaMobileAlt } from "react-icons/fa";
 
 export const tournamentStats = [
   {
     id: 1,
-    icon: FaTrophy,
-    value: "24",
+    icon: FaUsers,
+    value: 16,
+    suffix: "+",
     label: "Teams",
   },
   {
     id: 2,
-    icon: FaUsers,
-    value: "180",
-    label: "Players",
-  },
-  {
-    id: 3,
     icon: FaFutbol,
-    value: "42",
+    value: 48,
+    suffix: "",
     label: "Matches",
   },
   {
+    id: 3,
+    icon: FaUsers,
+    value: 500,
+    suffix: "+",
+    label: "Players",
+  },
+  {
     id: 4,
-    icon: FaFire,
-    value: "15K+",
+    icon: FaUsers,
+    value: 10000,
+    suffix: "+",
     label: "Fans",
   },
-];
-export const featuredMatches = [
   {
-    id: 1,
-    homeTeam: "Shimoni FC",
-    homeLogo: "/images/teams/shimoni.png",
-    awayTeam: "Lunga Lunga FC",
-    awayLogo: "/images/teams/lungalunga.png",
-    date: "20 July 2026",
-    time: "3:00 PM",
-    venue: "Kwale Stadium",
-  },
-  {
-    id: 2,
-    homeTeam: "Msambweni United",
-    homeLogo: "/images/teams/msambweni.png",
-    awayTeam: "Ukunda Stars",
-    awayLogo: "/images/teams/ukunda.png",
-    date: "22 July 2026",
-    time: "4:00 PM",
-    venue: "Msambweni Grounds",
-  },
-  {
-    id: 3,
-    homeTeam: "Kinango FC",
-    homeLogo: "/images/teams/kinango.png",
-    awayTeam: "Diani Heroes",
-    awayLogo: "/images/teams/diani.png",
-    date: "25 July 2026",
-    time: "2:00 PM",
-    venue: "Kinango Stadium",
+    id: 5,
+    icon: FaTrophy,
+    value: 15,
+    suffix: "+",
+    label: "Years",
   },
 ];
-export const latestNews = [
-  {
-    id: 1,
-    title: "Tournament Kicks Off This Weekend",
-    slug: "tournament-kicks-off-this-weekend",
-    image:gallery7,
-    summary:
-      "The Rashid Abdalla Super Cup officially kicks off this weekend with exciting opening fixtures.",
-    category: "Tournament",
-    author: "RAS Media",
-    date: "20 July 2026",
-  },
-  {
-    id: 2,
-    title: "Registration Extended",
-    slug: "registration-extended",
-    image: gallery8,
-    summary:
-      "Registration has been extended to allow more community teams to participate.",
-    category: "Announcement",
-    author: "RAS Media",
-    date: "18 July 2026",
-  },
-  {
-    id: 3,
-    title: "Quarter Finals Announced",
-    slug: "quarter-finals-announced",
-    image: gallery9,
-    summary:
-      "The official quarter-final fixtures have now been released.",
-    category: "Fixtures",
-    author: "RAS Media",
-    date: "16 July 2026",
-  },
-];
- export const tournamentLegacy = [
+export const tournamentLegacy = [
   {
     id: 1,
     year: "2025",
-    champion: "Diani Heroes",
-    runnerUp: "Shimoni FC",
+
+    champion: {
+      name: "Diani Heroes",
+      logo: "/teams/diani-heroes.png",
+    },
+
+    runnerUp: {
+      name: "Shimoni FC",
+      logo: "/teams/shimoni.png",
+    },
+
+    finalScore: "2 - 1",
+    venue: "Ukunda Stadium",
   },
+
   {
     id: 2,
     year: "2024",
-    champion: "Shimoni Rangers",
-    runnerUp: "Lunga Lunga FC",
+
+    champion: {
+      name: "Shimoni Rangers",
+      logo: "/teams/shimoni-rangers.png",
+    },
+
+    runnerUp: {
+      name: "Lunga Lunga FC",
+      logo: "/teams/lunga-lunga.png",
+    },
+
+    finalScore: "1 - 0",
+    venue: "Msambweni Grounds",
   },
+
   {
     id: 3,
     year: "2023",
-    champion: "Msambweni United",
-    runnerUp: "Kinango Stars",
+
+    champion: {
+      name: "Msambweni United",
+      logo: "/teams/msambweni.png",
+    },
+
+    runnerUp: {
+      name: "Kinango Stars",
+      logo: "/teams/kinango.png",
+    },
+
+    finalScore: "3 - 2",
+    venue: "Ukunda Grounds",
   },
 ];
 
@@ -216,6 +220,14 @@ export const sponsors = [
     category: "Official Sponsor",
     icon:FaMobileAlt
   },
+  {
+    id:5,
+    name:"Arial",
+    logo:"arial",
+    website:"",
+    category:"Official Sponsor",
+    icon:FaHandshake
+  }
 ];
 
 export const callToAction = {
