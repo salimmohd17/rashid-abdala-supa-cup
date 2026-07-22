@@ -1,25 +1,18 @@
+const PLAYER_PHOTO = "/images/logo/placeholder-player.jpg";
+const TEAM_LOGO = "/images/logo/placeholder-logo.jpg";
+
 export const players = [
   {
     id: 1,
-
     name: "Ahmed Ali",
-
-    photo: "/images/players/ahmed.png",
-
+    photo: PLAYER_PHOTO,
     jersey: 9,
-
     position: "Forward",
-
     age: 24,
-
     nationality: "Kenya",
-
     dateOfBirth: "12 March 2002",
-
     height: "178 cm",
-
     weight: "72 kg",
-
     preferredFoot: "Right",
 
     biography:
@@ -44,7 +37,7 @@ export const players = [
     team: {
       id: 1,
       name: "Ukunda FC",
-      logo: "/images/logo/placeholder-logo.jpg",
+      logo: TEAM_LOGO,
       coach: "John Mwangi",
       homeGround: "Ukunda Grounds",
     },
@@ -52,25 +45,15 @@ export const players = [
 
   {
     id: 2,
-
     name: "Salim Omar",
-
-    photo: "/images/players/salim.png",
-
+    photo: PLAYER_PHOTO,
     jersey: 10,
-
     position: "Midfielder",
-
     age: 26,
-
     nationality: "Kenya",
-
     dateOfBirth: "5 August 2000",
-
     height: "175 cm",
-
     weight: "70 kg",
-
     preferredFoot: "Left",
 
     biography:
@@ -95,7 +78,7 @@ export const players = [
     team: {
       id: 2,
       name: "Kombani United",
-      logo: "/images/logo/placeholder-logo.jpg",
+      logo: TEAM_LOGO,
       coach: "Ali Hassan",
       homeGround: "Kombani Stadium",
     },
@@ -103,25 +86,15 @@ export const players = [
 
   {
     id: 3,
-
     name: "Bakari Said",
-
-    photo: "/images/players/bakari.png",
-
+    photo: PLAYER_PHOTO,
     jersey: 1,
-
     position: "Goalkeeper",
-
     age: 29,
-
     nationality: "Kenya",
-
     dateOfBirth: "21 January 1997",
-
     height: "189 cm",
-
     weight: "84 kg",
-
     preferredFoot: "Right",
 
     biography:
@@ -148,7 +121,7 @@ export const players = [
     team: {
       id: 3,
       name: "Tiwi Stars",
-      logo: "/images/logo/placeholder-logo.jpg",
+      logo: TEAM_LOGO,
       coach: "Salim Omar",
       homeGround: "Tiwi Grounds",
     },

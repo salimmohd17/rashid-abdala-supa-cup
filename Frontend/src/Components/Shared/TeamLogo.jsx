@@ -11,10 +11,21 @@ export const TeamLogo = ({
   };
 
   const variants = {
-    default: "rounded-full border border-slate-200 bg-white shadow-sm object-cover",
-    team: "rounded-2xl bg-white object-contain p-2",
-    fixture: "rounded-full border border-slate-200 bg-white object-cover",
-  };
+  default:
+    "rounded-full border border-slate-200 bg-white shadow-sm object-cover",
+
+  team:
+    "rounded-2xl bg-white object-contain p-2",
+
+  fixture:
+    "rounded-full border border-slate-200 bg-white object-cover",
+
+  standings:
+    "rounded-full border border-slate-200 bg-white object-contain p-1",
+
+  player:
+    "rounded-full border border-slate-200 bg-white object-contain p-1",
+};
 
   return (
     <div className={`${sizes[size]} overflow-hidden ${variants[variant]}`}>

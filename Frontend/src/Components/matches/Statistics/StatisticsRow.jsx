@@ -145,30 +145,29 @@ export const StatisticsRow = ({
 
       {/* Team */}
 
-      <td className="px-5 py-5">
+<td className="px-5 py-5">
 
-        <div className="flex items-center gap-3">
+  <div className="flex items-center gap-3">
 
-          <TeamLogo
-            src={player.logo}
-            alt={player.team}
-            variant="player"
-          />
+                  <TeamLogo
+                    src={player.logo}
+                    alt={player.team}
+                    variant="team"
+                    size="sm"
+                  />
 
-          <span
-            className="
-              font-medium
-              text-slate-700
-            "
-          >
+                  <span
+                    className="
+                      font-medium
+                      text-slate-700
+                    "
+                  >
+                    {player.team}
+                  </span>
 
-            {player.team}
+                </div>
 
-          </span>
-
-        </div>
-
-      </td>
+              </td>
 
       {/* Matches */}
 

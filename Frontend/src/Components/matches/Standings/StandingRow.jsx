@@ -102,10 +102,11 @@ export const StandingsRow = ({
         <div className="flex items-center gap-4">
 
           <TeamLogo
-          src={standings.teamOne.logo}
-          alt={standings.teamOne.name}
-          variant="standings"
-        />
+              src={team.logo}
+              alt={team.team}
+              size="sm"
+              variant="standings"
+            />
 
           <span
             className="
