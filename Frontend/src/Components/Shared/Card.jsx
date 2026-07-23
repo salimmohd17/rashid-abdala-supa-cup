@@ -1,12 +1,21 @@
-export const Card = ({
-  children,
-  className = "",
-}) => {
-  return (
-    <div
-      className={`rounded-2xl border border-slate-200 bg-white shadow-md ${className}`}
-    >
-      {children}
-    </div>
-  );
-};
+import { forwardRef } from "react";
+
+export const Card = forwardRef(
+  ({ children, className = "" }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={`
+          rounded-3xl
+          border
+          border-slate-200
+          bg-white
+          shadow-lg
+          ${className}
+        `}
+      >
+        {children}
+      </div>
+    );
+  }
+);

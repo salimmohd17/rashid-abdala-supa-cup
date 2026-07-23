@@ -8,3 +8,4 @@ export * from "./LoadingSpinner";
 export * from "./PageHeader";
 export * from "./ResponsiveTable";
 export * from "./PageHero";
+export * from "./IconCircle";

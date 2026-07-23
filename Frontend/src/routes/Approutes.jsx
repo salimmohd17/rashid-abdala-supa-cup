@@ -1,6 +1,9 @@
-import { Routes, Route,Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import PublicLayout from "../pages/layouts/PublicLayout";
+
+
+// Matches Components
 import {
   Fixtures,
   Results,
@@ -13,95 +16,227 @@ import {
   PlayerDetails,
 } from "../Components/matches";
 
+
+// Public Pages
 import Home from "../pages/public/Home/Home";
 import Matches from "../pages/public/Matches/Matches";
+
 import News from "../pages/public/News/News";
+import { NewsDetails } from "../Components/news/NewsDetails";
+
 import Gallery from "../pages/public/Gallery/Gallery";
-import Honors from "../pages/public/Honors/Honors";
+
+import {
+  Honors,
+  ChampionProfile,
+  FairPlayProfile,
+  TeamOfTournamentProfile,
+} from  "../pages/public/Honors"
+
 import Sponsors from "../pages/public/Sponsors/Sponsors";
 import About from "../pages/public/About/About";
 import Contact from "../pages/public/Contact/Contact";
-import { NewsDetails } from "../Components/news/NewsDetails";
+
 
 
 const AppRoutes = () => {
+
   return (
+
     <Routes>
+
+
       <Route element={<PublicLayout />}>
 
-        <Route index element={<Home />} />
 
-        {/* Matches */}
+        {/* Home */}
 
-       <Route path="matches" element={<Matches />}>
+        <Route
+          index
+          element={<Home />}
+        />
 
-                  <Route
-                    index
-                    element={<Navigate to="fixtures" replace />}
-                  />
 
-                  <Route
-                    path="fixtures"
-                    element={<Fixtures />}
-                  />
 
-                  <Route
-                    path="results"
-                    element={<Results />}
-                  />
+        {/* ================= MATCHES ================= */}
 
-                  <Route
-                    path="teams"
-                    element={<Teams />}
-                  />
 
-                    <Route
-                      path="teams/:id"
-                      element={<TeamDetails />}
-                    />
+        <Route path="matches">
 
-                  <Route
-                    path="players"
-                    element={<Players />}
-                  />
-                  <Route
-                path="players/:id"
-                element={<PlayerDetails/>}
-            />
 
-                  <Route
-                    path="standings"
-                    element={<Standings />}
-                  />
+          <Route
+            index
+            element={
+              <Navigate 
+                to="fixtures" 
+                replace 
+              />
+            }
+          />
 
-                  <Route
-                    path="statistics"
-                    element={<Statistics />}
-                  />
 
-                  <Route
-                    path=":id"
-                    element={<MatchDetails />}
-                  />
+          <Route
+            path="fixtures"
+            element={<Fixtures />}
+          />
 
-                </Route>
 
-        {/* News */}
+          <Route
+            path="results"
+            element={<Results />}
+          />
 
-        <Route path="news">
-          <Route index element={<News />} />
-          <Route path=":slug" element={<NewsDetails />} />
+
+          <Route
+            path="teams"
+            element={<Teams />}
+          />
+
+
+          <Route
+            path="teams/:id"
+            element={<TeamDetails />}
+          />
+
+
+          <Route
+            path="players"
+            element={<Players />}
+          />
+
+
+          <Route
+            path="players/:id"
+            element={<PlayerDetails />}
+          />
+
+
+          <Route
+            path="standings"
+            element={<Standings />}
+          />
+
+
+          <Route
+            path="statistics"
+            element={<Statistics />}
+          />
+
+
+          <Route
+            path=":id"
+            element={<MatchDetails />}
+          />
+
+
         </Route>
 
-        <Route path="gallery" element={<Gallery />} />
-        <Route path="honors" element={<Honors />} />
-        <Route path="sponsors" element={<Sponsors />} />
-        <Route path="about" element={<About />} />
-        <Route path="contact" element={<Contact />} />
+
+
+
+
+        {/* ================= NEWS ================= */}
+
+
+        <Route path="news">
+
+
+          <Route
+            index
+            element={<News />}
+          />
+
+
+          <Route
+            path=":slug"
+            element={<NewsDetails />}
+          />
+
+
+        </Route>
+
+
+
+
+
+        {/* ================= GALLERY ================= */}
+
+
+        <Route
+          path="gallery"
+          element={<Gallery />}
+        />
+
+
+
+
+
+        {/* ================= HONORS ================= */}
+
+
+        <Route path="honors">
+
+
+          <Route
+            index
+            element={<Honors />}
+          />
+
+
+          <Route
+            path="champions/:id"
+            element={<ChampionProfile />}
+          />
+
+
+          <Route
+            path="fairplay/:id"
+            element={<FairPlayProfile />}
+          />
+
+
+          <Route
+            path="teamoftournament/:id"
+            element={<TeamOfTournamentProfile />}
+          />
+
+
+        </Route>
+
+
+
+
+
+        {/* ================= OTHER PAGES ================= */}
+
+
+        <Route
+          path="sponsors"
+          element={<Sponsors />}
+        />
+
+
+        <Route
+          path="about"
+          element={<About />}
+        />
+
+
+        <Route
+          path="contact"
+          element={<Contact />}
+        />
+
+
 
       </Route>
+
+
     </Routes>
+
   );
+
 };
+
 
 export default AppRoutes;

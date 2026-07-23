@@ -48,7 +48,7 @@ export const NewsDetails = () => {
       : null;
 
   return (
-    <main className="bg-slate-50 py-16">
+    <main className="bg-stone-200 py-16">
       <div className="mx-auto max-w-5xl px-6">
 
         {/* Back Button */}

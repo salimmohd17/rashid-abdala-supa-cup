@@ -1,10 +1,12 @@
+import { Honors as HonorsComponent } from "../../../Components/honor";
 
-const Honors = () => {
+
+export default function Honors() {
+
   return (
-    <div>
-      <h1>Honors Page</h1>
-    </div>
-  )
-}
 
-export default Honors
+    <HonorsComponent />
+
+  );
+
+}

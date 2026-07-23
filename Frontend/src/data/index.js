@@ -13,3 +13,4 @@ export { appearances } from "./statistics/appearances";
 export * from "./matchesTabs";
 export * from "./videos";
 export * from "./tournament";
+export * from "./honor";

@@ -1,10 +1,7 @@
-
+import{About as AboutPage}  from "../../../Components/about"
 const About = () => {
-  return (
-    <div>
-      <h1>About Page</h1>
-    </div>
-  )
+  return <AboutPage/>
+  
 }
 
 export default About
