@@ -1,231 +1,144 @@
 import { useNavigate } from "react-router-dom";
-
+import { FaArrowRight } from "react-icons/fa";
 import {
   FaCalendarAlt,
-  FaMapMarkerAlt,
   FaUsers,
-  FaTrophy,
-  FaFutbol,
-  FaShieldAlt,
 } from "react-icons/fa";
-
 
 export const ChampionCard = ({ team }) => {
 
   const navigate = useNavigate();
 
-
   if (!team) return null;
-
 
   const getStat = (label) =>
     team.stats?.find(
       (stat) => stat.label === label
     )?.value ?? "-";
 
-
   return (
+
     <article
       className="
-        bg-white
+        flex
+        flex-col
+        h-full
         rounded-3xl
-        overflow-hidden
         border
         border-slate-200
+        bg-white
         shadow-lg
-        hover:shadow-2xl
-        hover:-translate-y-2
         transition-all
         duration-300
+        hover:-translate-y-2
+        hover:shadow-2xl
       "
     >
 
+      {/* Year */}
 
-      {/* Cover */}
-
-      <div className="relative h-60">
-
-        <img
-          src={team.coverImage}
-          alt={team.team}
-          className="w-full h-full object-cover"
-        />
-
-
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-
-
-        <span
-          className="
-            absolute
-            top-5
-            left-5
-            bg-amber-500
-            text-white
-            px-4
-            py-2
-            rounded-full
-            text-xs
-            font-bold
-            uppercase
-          "
-        >
-          {team.year} Champions
-        </span>
-
-
-        <div className="absolute bottom-5 left-5">
-
-          <h2 className="text-3xl font-black text-white">
-            {team.team}
-          </h2>
-
-
-          <p className="text-slate-200">
-            {team.nickname}
-          </p>
-
-        </div>
-
-
+      <div className="bg-amber-500 py-3 text-center font-bold text-white">
+        {team.year} Champions
       </div>
-
 
       {/* Logo */}
 
-      <div className="flex justify-center -mt-14 relative z-10">
+      <div className="mt-8 flex justify-center">
 
-        <div className="bg-white rounded-full p-2 shadow-xl">
-
-          <img
-            src={team.logo}
-            alt={team.team}
-            className="w-28 h-28 rounded-full object-contain"
-          />
-
-        </div>
+        <img
+          src={team.logo}
+          alt={team.team}
+          className="
+            h-28
+            w-28
+            rounded-full
+            border-4
+            border-amber-100
+            bg-white
+            object-contain
+          "
+        />
 
       </div>
 
+      {/* Header */}
 
+      <div className="px-6 pt-6 text-center">
 
-      <div className="px-7 pt-5 pb-8">
+        <h2 className="text-2xl font-black">
+          {team.team}
+        </h2>
 
-
-        <h3 className="text-center text-2xl font-black text-slate-800">
-          {team.title}
-        </h3>
-
-
-        <p className="text-center mt-2 italic text-amber-500">
+        <p className="mt-2 text-amber-500 italic">
           "{team.slogan}"
         </p>
 
+      </div>
 
-        <p className="mt-6 text-center leading-7 text-slate-600">
-          {team.description}
-        </p>
+      {/* Quick Info */}
 
+      <div className="flex-1 space-y-3 px-6 py-6">
 
+        <Info
+          icon={<FaCalendarAlt />}
+          label="Founded"
+          value={team.founded}
+        />
 
-        <div className="mt-8 space-y-4">
+        <Info
+          icon={<FaUsers />}
+          label="Coach"
+          value={team.coach}
+        />
 
+        <Info
+          label="Wins"
+          value={getStat("Wins")}
+        />
 
-          <Info
-            icon={<FaCalendarAlt />}
-            label="Founded"
-            value={team.founded}
-          />
+        <Info
+          label="Goals"
+          value={getStat("Goals")}
+        />
 
+      </div>
 
-          <Info
-            icon={<FaMapMarkerAlt />}
-            label="Stadium"
-            value={team.stadium}
-          />
+      {/* Button */}
 
-
-          <Info
-            icon={<FaUsers />}
-            label="Coach"
-            value={team.coach}
-          />
-
-
-          <Info
-            icon={<FaTrophy />}
-            label="Captain"
-            value={team.captain}
-          />
-
-
-        </div>
-
-
-
-        <div className="grid grid-cols-2 gap-4 mt-8">
-
-
-          <Stat
-            icon={<FaTrophy />}
-            value={getStat("Wins")}
-            label="Wins"
-          />
-
-
-          <Stat
-            icon={<FaFutbol />}
-            value={getStat("Goals")}
-            label="Goals"
-          />
-
-
-          <Stat
-            icon={<FaShieldAlt />}
-            value={getStat("Clean Sheets")}
-            label="Clean Sheets"
-          />
-
-
-          <Stat
-            icon={<FaUsers />}
-            value={getStat("Matches")}
-            label="Matches"
-          />
-
-
-        </div>
-
-
+      <div className="px-6 pb-6">
 
         <button
           onClick={() =>
             navigate(`/honors/champions/${team.id}`)
           }
           className="
-            mt-8
+            flex
             w-full
-            py-4
-            rounded-2xl
-            bg-slate-900
-            hover:bg-amber-500
+            items-center
+            justify-center
+            gap-2
+            rounded-xl
+            bg-amber-500
+            py-3
+            font-semibold
             text-white
-            font-bold
             transition
+            hover:bg-amber-600
           "
         >
-          View Champions
-        </button>
+          More Details
 
+          <FaArrowRight />
+
+        </button>
 
       </div>
 
-
     </article>
+
   );
+
 };
-
-
 
 const Info = ({
   icon,
@@ -240,39 +153,9 @@ const Info = ({
       {label}
     </span>
 
-
-    <span className="font-bold">
+    <span className="font-bold text-slate-800">
       {value}
     </span>
-
-  </div>
-
-);
-
-
-
-const Stat = ({
-  icon,
-  value,
-  label,
-}) => (
-
-  <div className="rounded-2xl bg-slate-50 p-4 text-center">
-
-    <div className="mb-2 text-2xl text-amber-500">
-      {icon}
-    </div>
-
-
-    <h3 className="text-3xl font-black">
-      {value}
-    </h3>
-
-
-    <p className="text-sm text-slate-500">
-      {label}
-    </p>
-
 
   </div>
 

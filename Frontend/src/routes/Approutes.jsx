@@ -61,7 +61,9 @@ const AppRoutes = () => {
         {/* ================= MATCHES ================= */}
 
 
-        <Route path="matches">
+        <Route path="matches"
+        element={<Matches/>}
+        >
 
 
           <Route
