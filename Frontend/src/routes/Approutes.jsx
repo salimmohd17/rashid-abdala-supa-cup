@@ -31,6 +31,7 @@ import {
   ChampionProfile,
   FairPlayProfile,
   TeamOfTournamentProfile,
+  Final,
 } from  "../pages/public/Honors"
 
 import Sponsors from "../pages/public/Sponsors/Sponsors";
@@ -189,6 +190,10 @@ const AppRoutes = () => {
             path="champions/:id"
             element={<ChampionProfile />}
           />
+          <Route
+              path="champions/:id/final"
+              element={<Final />}
+            />
 
 
           <Route

@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 
-import { fairPlay } from "../../../Data/honor";
+import { fairPlay } from "../../../data/honor";
 
 
 import {

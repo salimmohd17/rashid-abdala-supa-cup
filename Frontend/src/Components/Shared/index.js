@@ -9,3 +9,4 @@ export * from "./PageHeader";
 export * from "./ResponsiveTable";
 export * from "./PageHero";
 export * from "./IconCircle";
+export * from "./ImageLightbox";

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { hallOfFame } from "../../../Data/honor";
+import { hallOfFame } from "../../../data/honor";
 
 import { HonorCard } from "../cards/HonorCard";
 import { ProfileModal } from "../ProfileModal";

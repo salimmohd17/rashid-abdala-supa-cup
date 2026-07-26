@@ -1,4 +1,4 @@
-import { champions } from "../../../Data/honor";
+import { champions } from "../../../data/honor";
 
 import { ChampionCard } from "../cards/ChampionCard";
 

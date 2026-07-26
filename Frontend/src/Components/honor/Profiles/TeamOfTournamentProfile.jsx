@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 
 
-import { teamOfTournament } from "../../../Data/honor"
+import { teamOfTournament } from "../../../data/honor"
 
 
 import {

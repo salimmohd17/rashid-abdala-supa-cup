@@ -1,4 +1,4 @@
-import { teamOfTournament } from "../../../Data/honor";
+import { teamOfTournament } from "../../../data/honor";
 
 import { TeamOfTournamentCard } from "../cards/TeamOfTournamentCard";
 

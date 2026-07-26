@@ -1,4 +1,4 @@
-import { fairPlay } from "../../../Data/honor";
+import { fairPlay } from "../../../data/honor";
 
 import { FairPlayCard } from "../cards/FairPlayCard";
 
