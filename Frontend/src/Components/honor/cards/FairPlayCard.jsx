@@ -7,18 +7,18 @@ import {
 } from "react-icons/fa";
 
 export const FairPlayCard = ({ team }) => {
-
   const navigate = useNavigate();
 
   if (!team) return null;
 
   return (
-
     <article
       className="
+        group
         flex
-        flex-col
         h-full
+        flex-col
+        overflow-hidden
         rounded-3xl
         border
         border-slate-200
@@ -27,43 +27,62 @@ export const FairPlayCard = ({ team }) => {
         transition-all
         duration-300
         hover:-translate-y-2
+        hover:border-green-200
         hover:shadow-2xl
       "
     >
-
       {/* Year */}
 
       <div className="bg-green-600 py-3 text-center font-bold text-white">
         {team.year} Fair Play
       </div>
 
-
       {/* Logo */}
 
       <div className="mt-8 flex justify-center">
 
-        <img
-          src={team.logo}
-          alt={team.team}
+        <div
           className="
-            h-28
-            w-28
+            overflow-hidden
             rounded-full
             border-4
             border-green-100
-            bg-white
-            object-contain
+            p-1
           "
-        />
+        >
+
+          <img
+            src={team.logo}
+            alt={team.team}
+            className="
+              h-28
+              w-28
+              rounded-full
+              object-contain
+              transition-transform
+              duration-500
+              group-hover:scale-110
+              group-hover:rotate-3
+            "
+          />
+
+        </div>
 
       </div>
-
 
       {/* Header */}
 
       <div className="px-6 pt-6 text-center">
 
-        <p className="text-sm font-bold uppercase tracking-widest text-green-600">
+        <p
+          className="
+            text-sm
+            font-bold
+            uppercase
+            tracking-[0.2em]
+            text-green-600
+          "
+        >
           {team.award}
         </p>
 
@@ -77,10 +96,9 @@ export const FairPlayCard = ({ team }) => {
 
       </div>
 
+      {/* Information */}
 
-      {/* Quick Information */}
-
-      <div className="flex-1 space-y-3 px-6 py-6">
+      <div className="flex-1 space-y-2 px-6 py-6">
 
         <Info
           icon={<FaUsers />}
@@ -98,6 +116,7 @@ export const FairPlayCard = ({ team }) => {
           icon={<FaShieldAlt />}
           label="Red Cards"
           value={team.redCards}
+          highlight={team.redCards === 0}
         />
 
         <Info
@@ -106,7 +125,6 @@ export const FairPlayCard = ({ team }) => {
         />
 
       </div>
-
 
       {/* Button */}
 
@@ -127,8 +145,10 @@ export const FairPlayCard = ({ team }) => {
             py-3
             font-semibold
             text-white
-            transition
+            transition-all
+            duration-300
             hover:bg-green-700
+            hover:gap-3
           "
         >
           More Details
@@ -140,18 +160,26 @@ export const FairPlayCard = ({ team }) => {
       </div>
 
     </article>
-
   );
-
 };
 
 const Info = ({
   icon,
   label,
   value,
+  highlight = false,
 }) => (
-
-  <div className="flex items-center justify-between">
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+      border-b
+      border-slate-100
+      py-2
+      last:border-none
+    "
+  >
 
     <span className="flex items-center gap-2 text-slate-500">
 
@@ -161,10 +189,15 @@ const Info = ({
 
     </span>
 
-    <span className="font-bold text-slate-800">
+    <span
+      className={
+        highlight
+          ? "font-bold text-green-600"
+          : "font-bold text-slate-800"
+      }
+    >
       {value}
     </span>
 
   </div>
-
 );

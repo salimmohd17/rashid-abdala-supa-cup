@@ -6,81 +6,104 @@ import { HonorCard } from "../cards/HonorCard";
 import { ProfileModal } from "../ProfileModal";
 import { SectionHeader } from "../SectionHeader";
 
+import {
+  AnimatedSection,
+  AnimatedHeading,
+  AnimatedCard,
+} from "../../Shared";
+
 export const BestPlayer = () => {
   const [selectedProfile, setSelectedProfile] = useState(null);
 
   return (
-    <section className="py-20">
+    <AnimatedSection>
 
-      <SectionHeader
-        badge="Best Player"
-        title="Tournament MVPs"
-        description="
-          Celebrating the players whose outstanding performances inspired
-          their teams and entertained football fans throughout the tournament.
-        "
-      />
+      <section className="py-20">
 
-      <div
-        className="
-          grid
-          grid-cols-1
-          md:grid-cols-2
-          lg:grid-cols-3
-          gap-8
-          max-w-7xl
-          mx-auto
-          px-6
-        "
-      >
+        <AnimatedHeading>
 
-        {bestPlayers.map((player) => (
+          <SectionHeader
+            badge="Best Player"
+            title="Tournament MVPs"
+            description="
+              Celebrating the players whose outstanding performances inspired
+              their teams and entertained football fans throughout the tournament.
+            "
+          />
 
-          <HonorCard
-            key={player.id}
-            year={player.year}
-            image={player.image}
-            title="Best Player"
-            name={player.name}
-            subtitle={player.team}
-            buttonText="View Statistics"
-            onViewProfile={() => setSelectedProfile(player)}
-          >
+        </AnimatedHeading>
 
-            <Info
-              label="Position"
-              value={player.position}
-            />
+        <div
+          className="
+            mx-auto
+            mt-16
+            grid
+            max-w-7xl
+            grid-cols-1
+            gap-8
+            px-6
+            md:grid-cols-2
+            lg:grid-cols-3
+          "
+        >
 
-            <Info
-              label="Team"
-              value={player.team}
-            />
+          {bestPlayers.map((player, index) => (
 
-            <Info
-              label="Goals"
-              value={player.goals}
-              highlight
-            />
+            <AnimatedCard
+              key={player.id}
+              delay={index * 0.12}
+            >
 
-            <Info
-              label="Assists"
-              value={player.assists}
-            />
+              <HonorCard
+                year={player.year}
+                image={player.image}
+                title="Best Player"
+                name={player.name}
+                subtitle={player.team}
+                buttonText="View Statistics"
+                onViewProfile={() =>
+                  setSelectedProfile(player)
+                }
+              >
 
-          </HonorCard>
+                <Info
+                  label="Position"
+                  value={player.position}
+                />
 
-        ))}
+                <Info
+                  label="Team"
+                  value={player.team}
+                />
 
-      </div>
+                <Info
+                  label="Goals"
+                  value={player.goals}
+                  highlight
+                />
 
-      <ProfileModal
-        profile={selectedProfile}
-        isOpen={Boolean(selectedProfile)}
-        onClose={() => setSelectedProfile(null)}
-      />
+                <Info
+                  label="Assists"
+                  value={player.assists}
+                />
 
-    </section>
+              </HonorCard>
+
+            </AnimatedCard>
+
+          ))}
+
+        </div>
+
+        <ProfileModal
+          profile={selectedProfile}
+          isOpen={Boolean(selectedProfile)}
+          onClose={() => setSelectedProfile(null)}
+        />
+
+      </section>
+
+    </AnimatedSection>
   );
 };
 
@@ -89,7 +112,18 @@ const Info = ({
   value,
   highlight = false,
 }) => (
-  <div className="flex justify-between text-sm">
+  <div
+    className="
+      flex
+      items-center
+      justify-between
+      border-b
+      border-slate-100
+      py-2
+      text-sm
+      last:border-none
+    "
+  >
 
     <span className="font-semibold text-slate-500">
       {label}

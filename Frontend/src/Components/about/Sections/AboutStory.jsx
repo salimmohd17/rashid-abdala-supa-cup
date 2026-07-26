@@ -1,5 +1,11 @@
+import {
+  AnimatedCard,
+  AnimatedImage,
+  AnimatedSection,
+  SectionHeader,
+} from "../../Shared";
+
 import { aboutStory } from "../Data/aboutStory";
-import { SectionHeader } from "../../Shared";
 
 export const AboutStory = () => {
   return (
@@ -9,78 +15,114 @@ export const AboutStory = () => {
     >
       <div className="container mx-auto max-w-7xl px-6">
 
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="grid items-center gap-20 lg:grid-cols-2">
 
           {/* Content */}
 
-          <div>
+          <AnimatedSection>
 
-            <SectionHeader
-              align="left"
-              badge={aboutStory.badge}
-              title={aboutStory.title}
-              subtitle={aboutStory.subtitle}
-            />
+            <div>
 
-            <div className="mt-8 space-y-6">
+              <SectionHeader
+                align="left"
+                badge={aboutStory.badge}
+                title={aboutStory.title}
+                subtitle={aboutStory.subtitle}
+              />
 
-              {aboutStory.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="leading-8 text-slate-600"
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <div className="mt-8 space-y-6">
 
-            </div>
-
-            {/* Features */}
-
-            <div className="mt-10 grid grid-cols-2 gap-5">
-
-              {aboutStory.features.map((feature) => {
-
-                const Icon = feature.icon;
-
-                return (
-                  <div
-                    key={feature.id}
+                {aboutStory.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
                     className="
-                      flex
-                      items-center
-                      gap-3
-                      rounded-xl
-                      bg-slate-50
-                      p-4
-                      transition-all
-                      duration-300
-                      hover:bg-amber-50
+                      text-lg
+                      leading-8
+                      text-slate-600
                     "
                   >
-                    <Icon className="text-lg text-amber-500" />
+                    {paragraph}
+                  </p>
+                ))}
 
-                    <span className="font-medium text-slate-700">
-                      {feature.title}
-                    </span>
+              </div>
 
-                  </div>
-                );
-              })}
+              {/* Features */}
+
+              <div className="mt-12 grid gap-5 sm:grid-cols-2">
+
+                {aboutStory.features.map((feature, index) => {
+
+                  const Icon = feature.icon;
+
+                  return (
+
+                    <AnimatedCard
+                      key={feature.id}
+                      delay={index * 0.08}
+                    >
+
+                      <div
+                        className="
+                          flex
+                          items-center
+                          gap-4
+                          rounded-2xl
+                          border
+                          border-slate-100
+                          bg-slate-50
+                          p-5
+                          transition-all
+                          duration-300
+                          hover:border-amber-200
+                          hover:bg-amber-50
+                        "
+                      >
+
+                        <div
+                          className="
+                            flex
+                            h-12
+                            w-12
+                            items-center
+                            justify-center
+                            rounded-full
+                            bg-amber-100
+                            text-amber-500
+                          "
+                        >
+                          <Icon className="text-xl" />
+                        </div>
+
+                        <span className="font-semibold text-slate-800">
+                          {feature.title}
+                        </span>
+
+                      </div>
+
+                    </AnimatedCard>
+
+                  );
+
+                })}
+
+              </div>
 
             </div>
 
-          </div>
+          </AnimatedSection>
 
           {/* Image */}
 
-          <div>
+          <AnimatedImage>
 
             <div
               className="
                 overflow-hidden
                 rounded-3xl
                 shadow-2xl
+                ring-1
+                ring-slate-200
               "
             >
 
@@ -92,14 +134,14 @@ export const AboutStory = () => {
                   w-full
                   object-cover
                   transition-transform
-                  duration-500
-                  hover:scale-105
+                  duration-700
+                  hover:scale-110
                 "
               />
 
             </div>
 
-          </div>
+          </AnimatedImage>
 
         </div>
 

@@ -2,76 +2,90 @@ import { useState } from "react";
 
 import { goldenBoots } from "../../../data/honor";
 
+import {
+  AnimatedCard,
+  AnimatedSection,
+} from "../../Shared";
+
 import { HonorCard } from "../cards/HonorCard";
 import { ProfileModal } from "../ProfileModal";
 import { SectionHeader } from "../SectionHeader";
 
 export const GoldenBoots = () => {
-
   const [selectedProfile, setSelectedProfile] = useState(null);
 
   return (
+    <section className="bg-gradient-to-b from-white to-slate-50 py-20">
 
-    <section className="bg-white py-20">
+      <AnimatedSection>
 
-      <SectionHeader
-        badge="Golden Boot"
-        title="Top Goal Scorers"
-        description="
-          Awarded to the tournament's highest goal scorer whose finishing
-          ability made the biggest impact throughout the competition.
-        "
-      />
+        <SectionHeader
+          badge="Golden Boot"
+          title="Top Goal Scorers"
+          description="
+            Awarded to the tournament's highest goal scorer whose finishing
+            ability made the biggest impact throughout the competition.
+          "
+        />
+
+      </AnimatedSection>
 
       <div
         className="
-          max-w-7xl
           mx-auto
-          px-6
+          mt-14
           grid
+          max-w-7xl
           grid-cols-1
+          gap-8
+          px-6
           md:grid-cols-2
           lg:grid-cols-3
-          gap-8
         "
       >
 
-        {goldenBoots.map((player) => (
+        {goldenBoots.map((player, index) => (
 
-          <HonorCard
+          <AnimatedCard
             key={player.id}
-            year={player.year}
-            image={player.image}
-            title="Golden Boot"
-            name={player.name}
-            subtitle={player.team}
-            buttonText="View Statistics"
-            onViewProfile={() => setSelectedProfile(player)}
+            delay={index * 0.15}
           >
 
-            <Info
-              label="Goals"
-              value={player.goals}
-              highlight
-            />
+            <HonorCard
+              year={player.year}
+              image={player.image}
+              title="Golden Boot"
+              name={player.name}
+              subtitle={player.team}
+              buttonText="View Statistics"
+              onViewProfile={() => setSelectedProfile(player)}
+            >
 
-            <Info
-              label="Assists"
-              value={player.assists}
-            />
+              <Info
+                label="Goals"
+                value={player.goals}
+                highlight
+              />
 
-            <Info
-              label="Matches"
-              value={player.matches}
-            />
+              <Info
+                label="Assists"
+                value={player.assists}
+              />
 
-            <Info
-              label="Goals / Match"
-              value={player.average}
-              green
-            />
+              <Info
+                label="Matches"
+                value={player.matches}
+              />
 
-          </HonorCard>
+              <Info
+                label="Goals / Match"
+                value={player.average}
+                green
+              />
+
+            </HonorCard>
+
+          </AnimatedCard>
 
         ))}
 
@@ -84,9 +98,7 @@ export const GoldenBoots = () => {
       />
 
     </section>
-
   );
-
 };
 
 const Info = ({
@@ -95,8 +107,7 @@ const Info = ({
   highlight = false,
   green = false,
 }) => (
-
-  <div className="flex justify-between items-center text-sm">
+  <div className="flex items-center justify-between text-sm">
 
     <span className="font-semibold text-slate-500">
       {label}
@@ -115,5 +126,4 @@ const Info = ({
     </span>
 
   </div>
-
 );

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "framer-motion": "^12.42.2",
+    "react-countup": "^6.5.3",
+    "react-dom": "^19.2.8",
+    "react-intersection-observer": "^10.1.0"
+  }
+}

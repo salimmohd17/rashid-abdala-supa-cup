@@ -1,47 +1,78 @@
+import {
+  AnimatedCard,
+  SectionHeader,
+} from "../../Shared";
+
 import { PlayerCard } from "../cards";
+
 import { getLineups } from "../../../data/champions/lineups";
 
 export const FinalLineups = ({ team }) => {
+
   if (!team?.lineups) return null;
 
   const { home, away } = getLineups(team);
 
   return (
-    <section className="space-y-10">
 
-      <div className="text-center">
+    <section className="py-10">
 
-        <span className="font-bold uppercase tracking-[5px] text-amber-500">
-          Starting Lineups
-        </span>
+      <SectionHeader
+        badge="Starting Lineups"
+        title="The Players"
+        description="
+          Meet the starting elevens that competed in the
+          Rashid Abdalla Super Cup Final.
+        "
+      />
 
-        <h2 className="mt-3 text-4xl font-black text-slate-800">
-          The Players
-        </h2>
+      <div
+        className="
+          grid
+          gap-10
+          lg:grid-cols-2
+        "
+      >
 
-        <p className="mx-auto mt-4 max-w-3xl leading-8 text-slate-500">
-          Meet the starting elevens that competed in the Rashid Abdalla
-          Super Cup Final.
-        </p>
+        {/* Home Team */}
 
-      </div>
+        <div
+          className="
+            rounded-3xl
+            border
+            border-slate-200
+            bg-white
+            p-8
+            shadow-lg
+          "
+        >
 
-      <div className="grid gap-10 lg:grid-cols-2">
-
-        <div>
-
-          <h3 className="mb-6 text-2xl font-black text-slate-800">
+          <h3
+            className="
+              mb-8
+              text-center
+              text-3xl
+              font-black
+              text-amber-500
+            "
+          >
             {team.team}
           </h3>
 
           <div className="space-y-4">
 
-            {home.map((player) => (
+            {home.map((player, index) => (
 
-              <PlayerCard
+              <AnimatedCard
                 key={player.number}
-                {...player}
-              />
+                delay={index * 0.05}
+              >
+
+                <PlayerCard
+                  {...player}
+                />
+
+              </AnimatedCard>
 
             ))}
 
@@ -49,20 +80,45 @@ export const FinalLineups = ({ team }) => {
 
         </div>
 
-        <div>
+        {/* Away Team */}
 
-          <h3 className="mb-6 text-2xl font-black text-slate-800">
+        <div
+          className="
+            rounded-3xl
+            border
+            border-slate-200
+            bg-white
+            p-8
+            shadow-lg
+          "
+        >
+
+          <h3
+            className="
+              mb-8
+              text-center
+              text-3xl
+              font-black
+              text-slate-800
+            "
+          >
             {team.final.opponent}
           </h3>
 
           <div className="space-y-4">
 
-            {away.map((player) => (
+            {away.map((player, index) => (
 
-              <PlayerCard
+              <AnimatedCard
                 key={player.number}
-                {...player}
-              />
+                delay={index * 0.05}
+              >
+
+                <PlayerCard
+                  {...player}
+                />
+
+              </AnimatedCard>
 
             ))}
 
@@ -73,5 +129,7 @@ export const FinalLineups = ({ team }) => {
       </div>
 
     </section>
+
   );
+
 };

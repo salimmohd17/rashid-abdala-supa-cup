@@ -1,4 +1,9 @@
 import {
+  AnimatedCard,
+  AnimatedSection,
+} from "../../Shared";
+
+import {
   ScoreBadge,
   ScoreInfoCard,
   ScoreTeamCard,
@@ -10,48 +15,108 @@ import {
 } from "../../../data/champions";
 
 export const FinalScoreCard = ({ team }) => {
+
   const score = getScoreCard(team);
   const info = getScoreInfo(team);
 
   return (
-    <section
-      className="
-        rounded-3xl
-        bg-white
-        p-10
-        shadow-xl
-      "
-    >
 
-      <div className="grid items-center gap-8 lg:grid-cols-3">
+    <AnimatedSection>
 
-        <ScoreTeamCard
-          {...score.home}
+      <section
+        className="
+          overflow-hidden
+          rounded-3xl
+          border
+          border-slate-200
+          bg-white
+          p-10
+          shadow-2xl
+        "
+      >
+
+        {/* Teams */}
+
+        <div
+          className="
+            grid
+            items-center
+            gap-8
+            lg:grid-cols-3
+          "
+        >
+
+          <AnimatedCard delay={0.05}>
+
+            <ScoreTeamCard
+              {...score.home}
+            />
+
+          </AnimatedCard>
+
+          <AnimatedCard delay={0.15}>
+
+            <ScoreBadge
+              score={score.score}
+            />
+
+          </AnimatedCard>
+
+          <AnimatedCard delay={0.25}>
+
+            <ScoreTeamCard
+              {...score.away}
+            />
+
+          </AnimatedCard>
+
+        </div>
+
+        {/* Divider */}
+
+        <div
+          className="
+            my-12
+            h-px
+            bg-gradient-to-r
+            from-transparent
+            via-slate-300
+            to-transparent
+          "
         />
 
-        <ScoreBadge
-          score={score.score}
-        />
+        {/* Match Information */}
 
-        <ScoreTeamCard
-          {...score.away}
-        />
+        <div
+          className="
+            grid
+            gap-6
+            md:grid-cols-2
+            lg:grid-cols-4
+          "
+        >
 
-      </div>
+          {info.map((item, index) => (
 
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <AnimatedCard
+              key={item.title}
+              delay={0.35 + index * 0.08}
+            >
 
-        {info.map((item) => (
+              <ScoreInfoCard
+                {...item}
+              />
 
-          <ScoreInfoCard
-            key={item.title}
-            {...item}
-          />
+            </AnimatedCard>
 
-        ))}
+          ))}
 
-      </div>
+        </div>
 
-    </section>
+      </section>
+
+    </AnimatedSection>
+
   );
+
 };

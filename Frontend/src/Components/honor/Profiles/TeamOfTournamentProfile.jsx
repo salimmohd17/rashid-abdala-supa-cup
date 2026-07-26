@@ -1,8 +1,6 @@
 import { useParams } from "react-router-dom";
 
-
-import { teamOfTournament } from "../../../data/honor"
-
+import { teamOfTournament } from "../../../data/honor";
 
 import {
   FaUsers,
@@ -11,58 +9,41 @@ import {
   FaFutbol,
 } from "react-icons/fa";
 
-
+import {
+  AnimatedCard,
+  AnimatedSection,
+} from "../../Shared";
 
 import { ProfileHero } from "../profileParts/ProfileHero";
-
 import { BackButton } from "../profileParts/BackButton";
-
 import { ProfileInfoCard } from "../profileParts/ProfileInfoCard";
-
 import { ProfileStatCard } from "../profileParts/ProfileStatCard";
 
-
 import { FormationCard } from "../teamFormation/FormationCard";
-
 import { StartingXI } from "../teamFormation/StartingXI";
-
 import { Bench } from "../teamFormation/Bench";
-
 import { TeamGallery } from "../teamFormation/TeamGallery";
-
-
-
-
 
 export const TeamOfTournamentProfile = () => {
 
-
-
   const { id } = useParams();
 
-
-
-
   const team = teamOfTournament.find(
-    (item)=> item.id === Number(id)
+    (item) => item.id === Number(id)
   );
 
-
-
-
-
-  if(!team){
+  if (!team) {
 
     return (
 
       <div
         className="
-          min-h-screen
           flex
+          min-h-screen
           items-center
           justify-center
           text-3xl
-          font-bold
+          font-black
         "
       >
 
@@ -74,432 +55,300 @@ export const TeamOfTournamentProfile = () => {
 
   }
 
-
-
-
-
-
-
   return (
 
-    <main className="bg-slate-50 min-h-screen">
-
-
-
-
+    <main className="min-h-screen bg-slate-50">
 
       <ProfileHero
-
-
         image={team.coverImage || team.image}
-
-
         badge={`${team.year} Team of the Tournament`}
-
-
         title={team.name}
-
-
         subtitle={team.subtitle}
-
-
       />
-
-
-
-
-
-
-
-
 
       <section
         className="
-          max-w-7xl
           mx-auto
+          max-w-7xl
           px-6
           py-16
         "
       >
 
+        <AnimatedSection>
 
+          <BackButton />
 
-
-        <BackButton />
-
-
-
-
-
-
+        </AnimatedSection>
 
         <div
           className="
+            mt-10
             grid
-            lg:grid-cols-3
             gap-10
+            lg:grid-cols-3
           "
         >
 
+          {/* Profile Card */}
 
+          <AnimatedCard delay={0.15}>
 
-
-
-          {/* Main Profile */}
-
-
-
-          <div
-            className="
-              bg-white
-              rounded-3xl
-              shadow-lg
-              p-8
-            "
-          >
-
-
-
-            <img
-
-              src={team.logo || team.image}
-
-              alt={team.name}
-
+            <aside
               className="
-                w-40
-                h-40
-                rounded-full
-                object-cover
-                mx-auto
-              "
-
-            />
-
-
-
-
-
-            <h2
-              className="
-                text-center
-                text-3xl
-                font-black
-                mt-6
-              "
-            >
-
-              {team.name}
-
-            </h2>
-
-
-
-
-
-
-            <p
-              className="
-                text-center
-                italic
-                text-amber-500
-                mt-3
-              "
-            >
-
-              "{team.slogan}"
-
-            </p>
-
-
-
-
-
-
-            <p
-              className="
-                text-center
-                text-slate-600
-                mt-6
-                leading-8
-              "
-            >
-
-              {team.description}
-
-            </p>
-
-
-
-          </div>
-
-
-
-
-
-
-
-
-
-          {/* Details */}
-
-
-
-
-          <div
-            className="
-              lg:col-span-2
-              space-y-8
-            "
-          >
-
-
-
-
-
-
-
-            <div
-              className="
-                bg-white
+                overflow-hidden
                 rounded-3xl
-                shadow-lg
-                p-8
+                border
+                border-slate-200
+                bg-white
+                shadow-xl
               "
             >
-
-
-
-              <h2
-                className="
-                  text-3xl
-                  font-black
-                  mb-8
-                "
-              >
-
-                Team Information
-
-              </h2>
-
-
-
-
-
 
               <div
                 className="
-                  grid
-                  md:grid-cols-2
-                  gap-6
+                  h-28
+                  bg-gradient-to-r
+                  from-amber-500
+                  to-orange-500
                 "
-              >
+              />
 
+              <div className="-mt-16 p-8">
 
+                <div className="flex justify-center">
 
-                <ProfileInfoCard
+                  <div
+                    className="
+                      rounded-full
+                      bg-white
+                      p-3
+                      shadow-xl
+                    "
+                  >
 
-                  icon={<FaShieldAlt />}
+                    <img
+                      src={team.logo || team.image}
+                      alt={team.name}
+                      className="
+                        h-32
+                        w-32
+                        rounded-full
+                        object-cover
+                      "
+                    />
 
-                  title="Formation"
+                  </div>
 
-                  value={team.formation}
+                </div>
 
-                />
+                <h2
+                  className="
+                    mt-6
+                    text-center
+                    text-3xl
+                    font-black
+                    text-slate-900
+                  "
+                >
+                  {team.name}
+                </h2>
 
+                <p
+                  className="
+                    mt-2
+                    text-center
+                    italic
+                    text-amber-500
+                  "
+                >
+                  "{team.slogan}"
+                </p>
 
-
-
-
-                <ProfileInfoCard
-
-                  icon={<FaUsers />}
-
-                  title="Players"
-
-                  value={team.players}
-
-                />
-
-
-
-
-
-                <ProfileInfoCard
-
-                  icon={<FaFutbol />}
-
-                  title="Clubs"
-
-                  value={team.clubs}
-
-                />
-
-
-
-
-
-                <ProfileInfoCard
-
-                  icon={<FaChalkboardTeacher />}
-
-                  title="Coach"
-
-                  value={team.coach}
-
-                />
-
-
-
+                <p
+                  className="
+                    mt-6
+                    text-center
+                    leading-8
+                    text-slate-600
+                  "
+                >
+                  {team.description}
+                </p>
 
               </div>
 
+            </aside>
 
-            </div>
+          </AnimatedCard>
 
+          {/* Right Content */}
 
+          <div
+            className="
+              space-y-8
+              lg:col-span-2
+            "
+          >
+                        {/* Team Information */}
 
+            <AnimatedCard delay={0.25}>
 
-
-
-
-
-
-            <div
-              className="
-                bg-white
-                rounded-3xl
-                shadow-lg
-                p-8
-              "
-            >
-
-
-
-              <h2
+              <section
                 className="
-                  text-3xl
-                  font-black
-                  mb-8
+                  rounded-3xl
+                  border
+                  border-slate-200
+                  bg-white
+                  p-8
+                  shadow-xl
                 "
               >
 
-                Tournament Statistics
+                <h2
+                  className="
+                    mb-8
+                    text-3xl
+                    font-black
+                    text-slate-900
+                  "
+                >
+                  Team Information
+                </h2>
 
-              </h2>
+                <div
+                  className="
+                    grid
+                    gap-6
+                    md:grid-cols-2
+                  "
+                >
 
-
-
-
-
-              <div
-                className="
-                  grid
-                  md:grid-cols-4
-                  gap-6
-                "
-              >
-
-
-
-                {team.stats?.map((stat)=>(
-
-
-                  <ProfileStatCard
-
-
-                    key={stat.label}
-
-
-                    value={stat.value}
-
-
-                    label={stat.label}
-
-
+                  <ProfileInfoCard
+                    icon={<FaShieldAlt />}
+                    title="Formation"
+                    value={team.formation}
                   />
 
+                  <ProfileInfoCard
+                    icon={<FaUsers />}
+                    title="Players"
+                    value={team.players}
+                  />
 
-                ))}
+                  <ProfileInfoCard
+                    icon={<FaFutbol />}
+                    title="Clubs"
+                    value={team.clubs}
+                  />
 
+                  <ProfileInfoCard
+                    icon={<FaChalkboardTeacher />}
+                    title="Coach"
+                    value={team.coach}
+                  />
 
+                </div>
 
-              </div>
+              </section>
 
+            </AnimatedCard>
 
-            </div>
+            {/* Tournament Statistics */}
 
+            <AnimatedCard delay={0.35}>
 
+              <section
+                className="
+                  rounded-3xl
+                  border
+                  border-slate-200
+                  bg-white
+                  p-8
+                  shadow-xl
+                "
+              >
 
+                <h2
+                  className="
+                    mb-8
+                    text-3xl
+                    font-black
+                    text-slate-900
+                  "
+                >
+                  Tournament Statistics
+                </h2>
 
+                <div
+                  className="
+                    grid
+                    gap-6
+                    sm:grid-cols-2
+                    xl:grid-cols-4
+                  "
+                >
 
+                  {team.stats?.map((stat) => (
 
+                    <ProfileStatCard
+                      key={stat.label}
+                      value={stat.value}
+                      label={stat.label}
+                    />
 
+                  ))}
 
+                </div>
 
-            <FormationCard
+              </section>
 
-              formation={team.formation}
+            </AnimatedCard>
+                        {/* Formation */}
 
-            />
+            <AnimatedCard delay={0.45}>
 
+              <FormationCard
+                formation={team.formation}
+              />
 
+            </AnimatedCard>
 
+            {/* Starting XI */}
 
+            <AnimatedCard delay={0.55}>
 
+              <StartingXI
+                players={team.startingXI}
+              />
 
-            <StartingXI
+            </AnimatedCard>
 
-              players={team.startingXI}
+            {/* Bench */}
 
-            />
+            <AnimatedCard delay={0.65}>
 
+              <Bench
+                players={team.bench}
+              />
 
+            </AnimatedCard>
 
+            {/* Gallery */}
 
+            <AnimatedCard delay={0.75}>
 
+              <TeamGallery
+                images={team.gallery}
+              />
 
-
-            <Bench
-
-              players={team.bench}
-
-            />
-
-
-
-
-
-
-
-            <TeamGallery
-
-              images={team.gallery}
-
-            />
-
-
-
-
+            </AnimatedCard>
 
           </div>
-
-
-
-
 
         </div>
 
-
-
-
-
-
       </section>
-
-
-
-
 
     </main>
 

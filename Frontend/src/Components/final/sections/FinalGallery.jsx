@@ -1,12 +1,18 @@
 import { useState } from "react";
 import { FaImages } from "react-icons/fa";
 
-import ImageLightbox from "../../Shared/ImageLightbox";
+import {
+  AnimatedCard,
+  AnimatedSection,
+  ImageLightbox,
+  SectionHeader,
+} from "../../Shared";
 
 import { GalleryCard } from "../cards";
 import { getGallery } from "../../../data/champions/gallery";
 
 export const FinalGallery = ({ team }) => {
+
   const [selectedImage, setSelectedImage] = useState(null);
 
   const gallery = getGallery(team);
@@ -15,58 +21,75 @@ export const FinalGallery = ({ team }) => {
 
   return (
     <>
-      <section className="space-y-10">
 
-        <div className="text-center">
+      <section className="py-10">
 
-          <span className="font-bold uppercase tracking-[5px] text-amber-500">
-            Match Gallery
-          </span>
+        <SectionHeader
+          badge="Match Gallery"
+          title="Championship Moments"
+          description="
+            Relive the unforgettable moments from the
+            Rashid Abdalla Super Cup Final.
+          "
+        />
 
-          <h2 className="mt-3 text-4xl font-black text-slate-800">
-            Championship Moments
-          </h2>
+        <AnimatedSection delay={0.10}>
 
-          <p className="mx-auto mt-4 max-w-3xl leading-8 text-slate-500">
-            Relive the unforgettable moments from the Rashid Abdalla
-            Super Cup Final.
-          </p>
+          <div className="mb-10 flex justify-center">
 
-        </div>
+            <div
+              className="
+                inline-flex
+                items-center
+                gap-3
+                rounded-full
+                border
+                border-amber-200
+                bg-amber-50
+                px-6
+                py-3
+                font-bold
+                text-amber-700
+                shadow-sm
+              "
+            >
 
-        <div className="flex justify-center">
+              <FaImages className="text-lg" />
 
-          <div
-            className="
-              flex
-              items-center
-              gap-3
-              rounded-full
-              bg-amber-100
-              px-6
-              py-3
-              font-bold
-              text-amber-700
-            "
-          >
-            <FaImages />
+              {gallery.length} Championship Photos
 
-            {gallery.length} Championship Photos
+            </div>
 
           </div>
 
-        </div>
+        </AnimatedSection>
 
-        <div className="grid gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div
+          className="
+            grid
+            grid-cols-2
+            gap-6
+            md:grid-cols-3
+            lg:grid-cols-4
+          "
+        >
 
-          {gallery.map((photo) => (
+          {gallery.map((photo, index) => (
 
-            <GalleryCard
+            <AnimatedCard
               key={photo.id}
-              image={photo.image}
-              title={photo.title}
-              onClick={() => setSelectedImage(photo.image)}
-            />
+              delay={index * 0.08}
+            >
+
+              <GalleryCard
+                image={photo.image}
+                title={photo.title}
+                onClick={() =>
+                  setSelectedImage(photo.image)
+                }
+              />
+
+            </AnimatedCard>
 
           ))}
 
@@ -79,6 +102,8 @@ export const FinalGallery = ({ team }) => {
         isOpen={Boolean(selectedImage)}
         onClose={() => setSelectedImage(null)}
       />
+
     </>
   );
+
 };

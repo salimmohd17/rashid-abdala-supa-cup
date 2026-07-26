@@ -7,7 +7,9 @@ export const HighlightCard = ({
   timeIcon: TimeIcon,
   onClick,
 }) => {
+
   return (
+
     <button
       onClick={onClick}
       className="
@@ -20,12 +22,15 @@ export const HighlightCard = ({
         text-left
         shadow-lg
         transition-all
-        duration-300
+        duration-500
         hover:-translate-y-2
         hover:shadow-2xl
       "
     >
-      <div className="relative">
+
+      {/* Thumbnail */}
+
+      <div className="relative overflow-hidden">
 
         <img
           src={thumbnail}
@@ -35,10 +40,25 @@ export const HighlightCard = ({
             w-full
             object-cover
             transition-transform
-            duration-500
+            duration-700
             group-hover:scale-110
           "
         />
+
+        {/* Gradient */}
+
+        <div
+          className="
+            absolute
+            inset-0
+            bg-gradient-to-t
+            from-black/80
+            via-black/30
+            to-transparent
+          "
+        />
+
+        {/* Play Button */}
 
         <div
           className="
@@ -47,9 +67,9 @@ export const HighlightCard = ({
             flex
             items-center
             justify-center
-            bg-black/40
           "
         >
+
           <div
             className="
               flex
@@ -61,35 +81,100 @@ export const HighlightCard = ({
               bg-white/90
               text-5xl
               text-red-600
+              shadow-xl
+              transition-all
+              duration-500
+              group-hover:scale-110
             "
           >
+
             <Icon />
+
           </div>
+
+        </div>
+
+        {/* Duration */}
+
+        <div
+          className="
+            absolute
+            right-4
+            top-4
+            rounded-full
+            bg-black/70
+            px-3
+            py-1
+            text-xs
+            font-bold
+            text-white
+            backdrop-blur
+          "
+        >
+
+          {duration}
+
         </div>
 
       </div>
 
-      <div className="space-y-4 p-6">
+      {/* Content */}
 
-        <h3 className="text-xl font-black text-slate-800">
+      <div className="space-y-5 p-6">
+
+        <h3
+          className="
+            line-clamp-2
+            text-xl
+            font-black
+            text-slate-800
+          "
+        >
           {title}
         </h3>
 
-        <div className="flex items-center justify-between">
+        <div
+          className="
+            flex
+            items-center
+            justify-between
+            border-t
+            border-slate-100
+            pt-4
+          "
+        >
 
-          <div className="flex items-center gap-2 text-slate-500">
+          <div
+            className="
+              flex
+              items-center
+              gap-2
+              text-sm
+              font-semibold
+              text-red-600
+            "
+          >
 
             <BadgeIcon />
 
-            <span>Highlight</span>
+            Highlight
 
           </div>
 
-          <div className="flex items-center gap-2 text-slate-500">
+          <div
+            className="
+              flex
+              items-center
+              gap-2
+              text-sm
+              font-semibold
+              text-slate-500
+            "
+          >
 
             <TimeIcon />
 
-            <span>{duration}</span>
+            {duration}
 
           </div>
 
@@ -98,5 +183,7 @@ export const HighlightCard = ({
       </div>
 
     </button>
+
   );
+
 };

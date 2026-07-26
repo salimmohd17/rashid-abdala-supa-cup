@@ -5,9 +5,12 @@ export const StatisticCard = ({
   color,
   bg,
 }) => {
+
   return (
+
     <article
       className="
+        group
         rounded-3xl
         border
         border-slate-200
@@ -15,11 +18,15 @@ export const StatisticCard = ({
         p-7
         shadow-lg
         transition-all
-        duration-300
+        duration-500
         hover:-translate-y-2
+        hover:border-amber-200
         hover:shadow-2xl
       "
     >
+
+      {/* Icon */}
+
       <div
         className={`
           flex
@@ -29,20 +36,66 @@ export const StatisticCard = ({
           justify-center
           rounded-2xl
           text-2xl
+          shadow-md
+          transition-all
+          duration-500
+          group-hover:scale-110
+          group-hover:rotate-6
           ${bg}
           ${color}
         `}
       >
+
         <Icon />
+
       </div>
 
-      <h3 className="mt-6 font-semibold text-slate-500">
+      {/* Title */}
+
+      <p
+        className="
+          mt-7
+          text-xs
+          font-bold
+          uppercase
+          tracking-[3px]
+          text-slate-500
+        "
+      >
         {title}
+      </p>
+
+      {/* Value */}
+
+      <h3
+        className="
+          mt-3
+          text-4xl
+          font-black
+          leading-none
+          text-slate-800
+        "
+      >
+        {value}
       </h3>
 
-      <p className="mt-2 text-3xl font-black text-slate-800">
-        {value}
-      </p>
+      {/* Decorative Line */}
+
+      <div
+        className="
+          mt-6
+          h-1
+          w-12
+          rounded-full
+          bg-amber-500
+          transition-all
+          duration-500
+          group-hover:w-20
+        "
+      />
+
     </article>
+
   );
+
 };

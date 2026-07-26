@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export const IconCircle = ({
   children,
   size = "md",
@@ -13,7 +15,16 @@ export const IconCircle = ({
   };
 
   return (
-    <div
+    <motion.div
+      whileHover={{
+        scale: 1.1,
+        rotate: 8,
+      }}
+      transition={{
+        type: "spring",
+        stiffness: 300,
+        damping: 15,
+      }}
       className={`
         ${sizes[size]}
         ${bgColor}
@@ -23,10 +34,11 @@ export const IconCircle = ({
         items-center
         justify-center
         shrink-0
+        shadow-sm
         ${className}
       `}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };

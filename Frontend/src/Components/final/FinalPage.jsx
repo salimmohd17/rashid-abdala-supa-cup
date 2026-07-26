@@ -3,6 +3,10 @@ import { useParams } from "react-router-dom";
 import { champions } from "../../data/honor";
 
 import {
+  AnimatedSection,
+} from "../Shared";
+
+import {
   FinalHero,
   FinalScoreCard,
   FinalMatchInfo,
@@ -14,9 +18,11 @@ import {
   FinalHighlights,
   FinalReferee,
 } from "./sections";
+
 import { BackButton } from "../honor/profileParts/BackButton";
 
 export const FinalPage = () => {
+
   const { id } = useParams();
 
   const team = champions.find(
@@ -24,7 +30,9 @@ export const FinalPage = () => {
   );
 
   if (!team) {
+
     return (
+
       <div
         className="
           flex
@@ -35,21 +43,39 @@ export const FinalPage = () => {
           font-black
         "
       >
+
         Final Not Found
+
       </div>
+
     );
+
   }
 
   return (
+
     <main className="bg-slate-50">
-      
 
       <FinalHero
         team={team}
       />
-      <div className="mx-auto max-w-7xl px-6 pt-8">
-    <BackButton />
-  </div>
+
+      <AnimatedSection>
+
+        <div
+          className="
+            mx-auto
+            max-w-7xl
+            px-6
+            pt-8
+          "
+        >
+
+          <BackButton />
+
+        </div>
+
+      </AnimatedSection>
 
       <div
         className="
@@ -63,44 +89,82 @@ export const FinalPage = () => {
         "
       >
 
-        <FinalScoreCard
-          team={team}
-        />
+        <AnimatedSection delay={0.10}>
 
-        <FinalMatchInfo
-          team={team}
-        />
+          <FinalScoreCard
+            team={team}
+          />
 
-        <FinalStatistics
-          team={team}
-        />
+        </AnimatedSection>
 
-        <FinalTimeline
-          team={team}
-        />
+        <AnimatedSection delay={0.15}>
 
-        <FinalLineups
-          team={team}
-        />
+          <FinalMatchInfo
+            team={team}
+          />
 
-        <FinalAwards
-          team={team}
-        />
+        </AnimatedSection>
 
-        <FinalGallery
-          team={team}
-        />
+        <AnimatedSection delay={0.20}>
 
-        <FinalHighlights
-          team={team}
-        />
+          <FinalStatistics
+            team={team}
+          />
 
-        <FinalReferee
-          team={team}
-        />
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.25}>
+
+          <FinalTimeline
+            team={team}
+          />
+
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.30}>
+
+          <FinalLineups
+            team={team}
+          />
+
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.35}>
+
+          <FinalAwards
+            team={team}
+          />
+
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.40}>
+
+          <FinalGallery
+            team={team}
+          />
+
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.45}>
+
+          <FinalHighlights
+            team={team}
+          />
+
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.50}>
+
+          <FinalReferee
+            team={team}
+          />
+
+        </AnimatedSection>
 
       </div>
 
     </main>
+
   );
+
 };

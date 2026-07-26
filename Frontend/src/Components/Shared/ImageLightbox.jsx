@@ -1,6 +1,6 @@
 import { FaTimes, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
-const ImageModal = ({
+ export const ImageLightbox = ({
   image,
   images = [],
   currentIndex = 0,
@@ -154,4 +154,3 @@ const ImageModal = ({
   );
 };
 
-export default ImageModal;

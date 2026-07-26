@@ -1,6 +1,12 @@
 import { FaUserTie } from "react-icons/fa";
 
 import {
+  AnimatedCard,
+  AnimatedSection,
+  SectionHeader,
+} from "../../Shared";
+
+import {
   OfficialCard,
   SummaryItem,
 } from "../cards";
@@ -11,44 +17,49 @@ import {
 } from "../../../data/champions/officials";
 
 export const FinalReferee = ({ team }) => {
+
   if (!team?.final) return null;
 
   const officials = getOfficials(team);
   const summary = getOfficialsSummary(team);
 
   return (
-    <section className="space-y-10">
 
-      {/* Heading */}
+    <section className="py-10">
 
-      <div className="text-center">
-
-        <span className="font-bold uppercase tracking-[5px] text-amber-500">
-          Match Officials
-        </span>
-
-        <h2 className="mt-3 text-4xl font-black text-slate-800">
-          Officiating Team
-        </h2>
-
-        <p className="mx-auto mt-4 max-w-3xl leading-8 text-slate-500">
+      <SectionHeader
+        badge="Match Officials"
+        title="Officiating Team"
+        description="
           The officials responsible for ensuring a fair,
           professional and well-managed Rashid Abdalla
           Super Cup Final.
-        </p>
-
-      </div>
+        "
+      />
 
       {/* Officials */}
 
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+      <div
+        className="
+          grid
+          gap-6
+          md:grid-cols-2
+          xl:grid-cols-5
+        "
+      >
 
-        {officials.map((official) => (
+        {officials.map((official, index) => (
 
-          <OfficialCard
+          <AnimatedCard
             key={official.title}
-            {...official}
-          />
+            delay={index * 0.08}
+          >
+
+            <OfficialCard
+              {...official}
+            />
+
+          </AnimatedCard>
 
         ))}
 
@@ -56,42 +67,108 @@ export const FinalReferee = ({ team }) => {
 
       {/* Summary */}
 
-      <div
-        className="
-          rounded-3xl
-          bg-gradient-to-r
-          from-slate-900
-          to-slate-800
-          p-10
-          text-white
-        "
-      >
+      <AnimatedSection delay={0.30}>
 
-        <div className="mb-8 flex items-center gap-4">
+        <div
+          className="
+            mt-12
+            rounded-3xl
+            bg-gradient-to-r
+            from-slate-900
+            via-slate-800
+            to-slate-900
+            p-10
+            text-white
+            shadow-2xl
+          "
+        >
 
-          <FaUserTie className="text-4xl text-amber-400" />
+          <div
+            className="
+              mb-10
+              flex
+              items-center
+              gap-5
+            "
+          >
 
-          <h3 className="text-3xl font-black">
-            Match Officials Summary
-          </h3>
+            <div
+              className="
+                flex
+                h-16
+                w-16
+                items-center
+                justify-center
+                rounded-2xl
+                bg-amber-500/20
+                text-3xl
+                text-amber-400
+              "
+            >
+
+              <FaUserTie />
+
+            </div>
+
+            <div>
+
+              <p
+                className="
+                  text-sm
+                  font-bold
+                  uppercase
+                  tracking-[4px]
+                  text-amber-400
+                "
+              >
+                Official Report
+              </p>
+
+              <h3
+                className="
+                  mt-1
+                  text-3xl
+                  font-black
+                "
+              >
+                Match Officials Summary
+              </h3>
+
+            </div>
+
+          </div>
+
+          <div
+            className="
+              grid
+              gap-8
+              md:grid-cols-3
+            "
+          >
+
+            {summary.map((item, index) => (
+
+              <AnimatedCard
+                key={item.label}
+                delay={index * 0.10}
+              >
+
+                <SummaryItem
+                  {...item}
+                />
+
+              </AnimatedCard>
+
+            ))}
+
+          </div>
 
         </div>
 
-        <div className="grid gap-8 md:grid-cols-3">
-
-          {summary.map((item) => (
-
-            <SummaryItem
-              key={item.label}
-              {...item}
-            />
-
-          ))}
-
-        </div>
-
-      </div>
+      </AnimatedSection>
 
     </section>
+
   );
+
 };

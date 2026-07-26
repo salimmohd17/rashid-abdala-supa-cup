@@ -10,3 +10,8 @@ export * from "./ResponsiveTable";
 export * from "./PageHero";
 export * from "./IconCircle";
 export * from "./ImageLightbox";
+export * from "./AnimatedSection";
+export * from "./AnimatedCard";
+export * from "./AnimatedHeading";
+export * from "./AnimatedImage";
+export * from "./AnimatedCounter";

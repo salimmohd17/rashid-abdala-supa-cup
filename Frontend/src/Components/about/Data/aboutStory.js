@@ -1,5 +1,5 @@
 import { FaCheckCircle } from "react-icons/fa";
-
+import rashid from "../../../assets/images/rashid.jpg"
 export const aboutStory = {
   badge: "Our Story",
 
@@ -7,7 +7,7 @@ export const aboutStory = {
 
   subtitle: "A Community Movement",
 
-  image: "/images/about-story.jpg",
+  image: rashid,
 
   paragraphs: [
     "The Rashid Abdalla Super Cup was established to promote football talent among young players while bringing communities together through healthy competition, teamwork and sportsmanship.",

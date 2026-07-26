@@ -1,43 +1,59 @@
 import { useNavigate } from "react-router-dom";
-import { FaArrowRight } from "react-icons/fa";
 import {
+  FaArrowRight,
   FaCalendarAlt,
+  FaTrophy,
   FaUsers,
 } from "react-icons/fa";
 
 export const ChampionCard = ({ team }) => {
-
   const navigate = useNavigate();
 
   if (!team) return null;
 
   const getStat = (label) =>
-    team.stats?.find(
-      (stat) => stat.label === label
-    )?.value ?? "-";
+    team.stats?.find((stat) => stat.label === label)?.value ?? "-";
 
   return (
-
     <article
       className="
+        group
         flex
-        flex-col
         h-full
+        flex-col
+        overflow-hidden
         rounded-3xl
         border
         border-slate-200
         bg-white
         shadow-lg
         transition-all
-        duration-300
-        hover:-translate-y-2
+        duration-500
+        hover:-translate-y-3
+        hover:border-amber-200
         hover:shadow-2xl
       "
     >
 
-      {/* Year */}
+      {/* Champion Banner */}
 
-      <div className="bg-amber-500 py-3 text-center font-bold text-white">
+      <div
+        className="
+          flex
+          items-center
+          justify-center
+          gap-2
+          bg-gradient-to-r
+          from-amber-500
+          to-yellow-500
+          py-4
+          font-bold
+          tracking-wide
+          text-white
+        "
+      >
+        <FaTrophy />
+
         {team.year} Champions
       </div>
 
@@ -45,39 +61,52 @@ export const ChampionCard = ({ team }) => {
 
       <div className="mt-8 flex justify-center">
 
-        <img
-          src={team.logo}
-          alt={team.team}
+        <div
           className="
-            h-28
-            w-28
             rounded-full
             border-4
             border-amber-100
             bg-white
-            object-contain
+            p-2
+            shadow-lg
           "
-        />
+        >
+
+          <img
+            src={team.logo}
+            alt={team.team}
+            className="
+              h-28
+              w-28
+              rounded-full
+              object-contain
+              transition-transform
+              duration-500
+              group-hover:scale-110
+            "
+          />
+
+        </div>
 
       </div>
 
-      {/* Header */}
+      {/* Name */}
 
       <div className="px-6 pt-6 text-center">
 
-        <h2 className="text-2xl font-black">
+        <h2 className="text-2xl font-black text-slate-900">
           {team.team}
         </h2>
 
-        <p className="mt-2 text-amber-500 italic">
+        <p className="mt-2 italic text-amber-500">
           "{team.slogan}"
         </p>
 
       </div>
 
-      {/* Quick Info */}
+      {/* Information */}
 
-      <div className="flex-1 space-y-3 px-6 py-6">
+      <div className="flex-1 px-6 py-8 space-y-4">
 
         <Info
           icon={<FaCalendarAlt />}
@@ -91,15 +120,21 @@ export const ChampionCard = ({ team }) => {
           value={team.coach}
         />
 
-        <Info
-          label="Wins"
-          value={getStat("Wins")}
-        />
+        {/* Stats */}
 
-        <Info
-          label="Goals"
-          value={getStat("Goals")}
-        />
+        <div className="grid grid-cols-2 gap-4 pt-3">
+
+          <StatCard
+            title="Wins"
+            value={getStat("Wins")}
+          />
+
+          <StatCard
+            title="Goals"
+            value={getStat("Goals")}
+          />
+
+        </div>
 
       </div>
 
@@ -116,17 +151,19 @@ export const ChampionCard = ({ team }) => {
             w-full
             items-center
             justify-center
-            gap-2
+            gap-3
             rounded-xl
             bg-amber-500
-            py-3
+            py-3.5
             font-semibold
             text-white
-            transition
+            transition-all
+            duration-300
+            hover:scale-[1.02]
             hover:bg-amber-600
           "
         >
-          More Details
+          View Champion
 
           <FaArrowRight />
 
@@ -135,9 +172,7 @@ export const ChampionCard = ({ team }) => {
       </div>
 
     </article>
-
   );
-
 };
 
 const Info = ({
@@ -145,18 +180,46 @@ const Info = ({
   label,
   value,
 }) => (
-
-  <div className="flex justify-between">
+  <div className="flex items-center justify-between">
 
     <span className="flex items-center gap-2 text-slate-500">
+
       {icon}
+
       {label}
+
     </span>
 
-    <span className="font-bold text-slate-800">
+    <span className="font-bold text-slate-900">
       {value}
     </span>
 
   </div>
+);
 
+const StatCard = ({
+  title,
+  value,
+}) => (
+  <div
+    className="
+      rounded-xl
+      bg-slate-50
+      p-4
+      text-center
+      transition
+      duration-300
+      hover:bg-amber-50
+    "
+  >
+
+    <p className="text-xs uppercase tracking-wider text-slate-500">
+      {title}
+    </p>
+
+    <p className="mt-2 text-2xl font-black text-slate-900">
+      {value}
+    </p>
+
+  </div>
 );

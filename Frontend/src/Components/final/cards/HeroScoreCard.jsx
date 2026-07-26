@@ -5,81 +5,225 @@ export const HeroScoreCard = ({
   awayTeam,
   score,
 }) => {
+
   return (
-    <div
+
+    <section
       className="
-        mt-12
+        mt-14
+        overflow-hidden
         rounded-3xl
         border
-        border-white/20
+        border-white/15
         bg-white/10
         p-8
+        shadow-2xl
         backdrop-blur-xl
       "
     >
-      <div className="grid items-center gap-8 md:grid-cols-3">
 
-        <div className="text-center">
+      <div
+        className="
+          grid
+          items-center
+          gap-10
+          md:grid-cols-3
+        "
+      >
 
-          <img
-            src={homeLogo}
-            alt={homeTeam}
-            className="mx-auto h-24 w-24 object-contain"
-          />
+        {/* Home Team */}
 
-          <h2 className="mt-4 text-3xl font-black text-white">
+        <div className="group text-center">
+
+          <div
+            className="
+              mx-auto
+              flex
+              h-28
+              w-28
+              items-center
+              justify-center
+              rounded-full
+              bg-white
+              shadow-xl
+              transition-transform
+              duration-500
+              group-hover:scale-110
+            "
+          >
+
+            <img
+              src={homeLogo}
+              alt={homeTeam}
+              className="
+                h-20
+                w-20
+                object-contain
+              "
+            />
+
+          </div>
+
+          <h2
+            className="
+              mt-5
+              text-3xl
+              font-black
+              text-white
+            "
+          >
             {homeTeam}
           </h2>
 
         </div>
 
+        {/* Score */}
+
         <div className="text-center">
 
-          <h2 className="text-6xl font-black text-amber-400">
+          <p
+            className="
+              mb-3
+              text-sm
+              font-bold
+              uppercase
+              tracking-[6px]
+              text-amber-400
+            "
+          >
+            Grand Final
+          </p>
+
+          <h2
+            className="
+              text-7xl
+              font-black
+              tracking-wide
+              text-amber-400
+              drop-shadow-[0_0_20px_rgba(251,191,36,0.5)]
+            "
+          >
             {score}
           </h2>
 
-          <p className="mt-3 uppercase tracking-[6px] text-slate-300">
+          <div
+            className="
+              mx-auto
+              mt-4
+              h-1
+              w-16
+              rounded-full
+              bg-amber-500
+            "
+          />
+
+          <p
+            className="
+              mt-5
+              text-sm
+              font-semibold
+              uppercase
+              tracking-[6px]
+              text-slate-300
+            "
+          >
             Full Time
           </p>
 
+          <div
+            className="
+              mt-6
+              inline-flex
+              items-center
+              rounded-full
+              border
+              border-white/20
+              bg-white/10
+              px-5
+              py-2
+              text-sm
+              font-bold
+              text-white
+            "
+          >
+            VS
+          </div>
+
         </div>
 
-        <div className="text-center">
+        {/* Away Team */}
 
-          {awayLogo ? (
-            <img
-              src={awayLogo}
-              alt={awayTeam}
-              className="mx-auto h-24 w-24 object-contain"
-            />
-          ) : (
-            <div
-              className="
-                mx-auto
-                flex
-                h-24
-                w-24
-                items-center
-                justify-center
-                rounded-full
-                bg-white/20
-                text-3xl
-                font-black
-                text-white
-              "
-            >
-              FC
-            </div>
-          )}
+        <div className="group text-center">
 
-          <h2 className="mt-4 text-3xl font-black text-white">
+          <div
+            className="
+              mx-auto
+              flex
+              h-28
+              w-28
+              items-center
+              justify-center
+              rounded-full
+              bg-white
+              shadow-xl
+              transition-transform
+              duration-500
+              group-hover:scale-110
+            "
+          >
+
+            {awayLogo ? (
+
+              <img
+                src={awayLogo}
+                alt={awayTeam}
+                className="
+                  h-20
+                  w-20
+                  object-contain
+                "
+              />
+
+            ) : (
+
+              <div
+                className="
+                  flex
+                  h-20
+                  w-20
+                  items-center
+                  justify-center
+                  rounded-full
+                  bg-slate-200
+                  text-3xl
+                  font-black
+                  text-slate-700
+                "
+              >
+                FC
+              </div>
+
+            )}
+
+          </div>
+
+          <h2
+            className="
+              mt-5
+              text-3xl
+              font-black
+              text-white
+            "
+          >
             {awayTeam}
           </h2>
 
         </div>
 
       </div>
-    </div>
+
+    </section>
+
   );
+
 };

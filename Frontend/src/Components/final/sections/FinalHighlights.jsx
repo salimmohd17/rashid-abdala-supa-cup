@@ -1,10 +1,17 @@
 import { useState } from "react";
-import { FaVideo } from "react-icons/fa";
+import { FaVideo, FaTimes } from "react-icons/fa";
+
+import {
+  AnimatedCard,
+  AnimatedSection,
+  SectionHeader,
+} from "../../Shared";
 
 import { HighlightCard } from "../cards";
 import { getHighlights } from "../../../data/champions/highlights";
 
 export const FinalHighlights = ({ team }) => {
+
   const [selectedVideo, setSelectedVideo] = useState(null);
 
   const highlights = getHighlights(team);
@@ -13,57 +20,73 @@ export const FinalHighlights = ({ team }) => {
 
   return (
     <>
-      <section className="space-y-10">
 
-        <div className="text-center">
+      <section className="py-10">
 
-          <span className="font-bold uppercase tracking-[5px] text-amber-500">
-            Match Highlights
-          </span>
+        <SectionHeader
+          badge="Match Highlights"
+          title="Watch the Best Moments"
+          description="
+            Experience every unforgettable goal, save,
+            tackle and celebration from the championship final.
+          "
+        />
 
-          <h2 className="mt-3 text-4xl font-black text-slate-800">
-            Watch the Best Moments
-          </h2>
+        <AnimatedSection delay={0.10}>
 
-          <p className="mx-auto mt-4 max-w-3xl leading-8 text-slate-500">
-            Experience every unforgettable goal, save and celebration
-            from the championship final.
-          </p>
+          <div className="mb-10 flex justify-center">
 
-        </div>
+            <div
+              className="
+                inline-flex
+                items-center
+                gap-3
+                rounded-full
+                border
+                border-red-200
+                bg-red-50
+                px-6
+                py-3
+                font-bold
+                text-red-600
+                shadow-sm
+              "
+            >
 
-        <div className="flex justify-center">
+              <FaVideo />
 
-          <div
-            className="
-              flex
-              items-center
-              gap-3
-              rounded-full
-              bg-red-100
-              px-6
-              py-3
-              font-bold
-              text-red-600
-            "
-          >
-            <FaVideo />
+              {highlights.length} Highlight Videos
 
-            {highlights.length} Highlight Videos
+            </div>
 
           </div>
 
-        </div>
+        </AnimatedSection>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className="
+            grid
+            gap-8
+            md:grid-cols-2
+            lg:grid-cols-3
+          "
+        >
 
-          {highlights.map((highlight) => (
+          {highlights.map((highlight, index) => (
 
-            <HighlightCard
+            <AnimatedCard
               key={highlight.id}
-              {...highlight}
-              onClick={() => setSelectedVideo(highlight.video)}
-            />
+              delay={index * 0.08}
+            >
+
+              <HighlightCard
+                {...highlight}
+                onClick={() =>
+                  setSelectedVideo(highlight.video)
+                }
+              />
+
+            </AnimatedCard>
 
           ))}
 
@@ -72,7 +95,9 @@ export const FinalHighlights = ({ team }) => {
       </section>
 
       {selectedVideo && (
+
         <div
+          onClick={() => setSelectedVideo(null)}
           className="
             fixed
             inset-0
@@ -80,24 +105,67 @@ export const FinalHighlights = ({ team }) => {
             flex
             items-center
             justify-center
-            bg-black/80
+            bg-black/90
             p-6
+            backdrop-blur-sm
           "
-          onClick={() => setSelectedVideo(null)}
         >
+
           <div
-            className="aspect-video w-full max-w-5xl"
             onClick={(e) => e.stopPropagation()}
+            className="
+              relative
+              aspect-video
+              w-full
+              max-w-6xl
+              overflow-hidden
+              rounded-3xl
+              bg-black
+              shadow-2xl
+            "
           >
+
+            <button
+              onClick={() => setSelectedVideo(null)}
+              className="
+                absolute
+                right-5
+                top-5
+                z-10
+                flex
+                h-12
+                w-12
+                items-center
+                justify-center
+                rounded-full
+                bg-white/20
+                text-xl
+                text-white
+                backdrop-blur
+                transition
+                hover:bg-red-500
+              "
+            >
+
+              <FaTimes />
+
+            </button>
+
             <iframe
               src={selectedVideo}
               title="Match Highlight"
-              className="h-full w-full rounded-3xl"
+              className="h-full w-full"
+              allow="autoplay; fullscreen"
               allowFullScreen
             />
+
           </div>
+
         </div>
+
       )}
+
     </>
   );
+
 };

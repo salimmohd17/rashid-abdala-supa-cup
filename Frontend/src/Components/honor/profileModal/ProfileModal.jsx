@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 
 import {
+  AnimatedCard,
+  AnimatedSection,
+} from "../../Shared";
+
+import {
   ModalHeader,
   ModalInfo,
   ModalStats,
@@ -36,11 +41,7 @@ export const ProfileModal = ({
 
   }, [isOpen, onClose]);
 
-
-
   if (!isOpen || !profile) return null;
-
-
 
   return (
 
@@ -54,58 +55,92 @@ export const ProfileModal = ({
         items-center
         justify-center
         bg-black/70
-        backdrop-blur-sm
-        p-4
+        backdrop-blur-md
+        p-5
       "
     >
 
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="
-          w-full
-          max-w-5xl
-          max-h-[90vh]
-          overflow-y-auto
-          rounded-3xl
-          bg-white
-          shadow-2xl
-          animate-in
-          fade-in
-          zoom-in-95
-          duration-300
-        "
-      >
+      <AnimatedCard>
 
-        <ModalHeader
-          profile={profile}
-          onClose={onClose}
-        />
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="
+            flex
+            max-h-[90vh]
+            w-full
+            max-w-5xl
+            flex-col
+            overflow-hidden
+            rounded-3xl
+            border
+            border-slate-200
+            bg-white
+            shadow-2xl
+          "
+        >
 
-        <div className="space-y-10 p-8">
-
-          <ModalInfo
+          <ModalHeader
             profile={profile}
-          />
-
-          <ModalStats
-            profile={profile}
-          />
-
-          <ModalBiography
-            profile={profile}
-          />
-
-          <ModalAchievements
-            profile={profile}
-          />
-
-          <ModalFooter
             onClose={onClose}
           />
 
+          <div
+            className="
+              flex-1
+              overflow-y-auto
+              p-8
+            "
+          >
+
+            <div className="space-y-10">
+
+              <AnimatedSection delay={0.1}>
+
+                <ModalInfo
+                  profile={profile}
+                />
+
+              </AnimatedSection>
+
+              <AnimatedSection delay={0.2}>
+
+                <ModalStats
+                  profile={profile}
+                />
+
+              </AnimatedSection>
+
+              <AnimatedSection delay={0.3}>
+
+                <ModalBiography
+                  profile={profile}
+                />
+
+              </AnimatedSection>
+
+              <AnimatedSection delay={0.4}>
+
+                <ModalAchievements
+                  profile={profile}
+                />
+
+              </AnimatedSection>
+
+              <AnimatedSection delay={0.5}>
+
+                <ModalFooter
+                  onClose={onClose}
+                />
+
+              </AnimatedSection>
+
+            </div>
+
+          </div>
+
         </div>
 
-      </div>
+      </AnimatedCard>
 
     </div>
 
