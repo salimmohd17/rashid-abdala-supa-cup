@@ -1,5 +1,5 @@
 import { FaCheckCircle } from "react-icons/fa";
-import rashid from "../../../assets/images/rashid.jpg"
+import rashid from "../../assets/images/rashid.jpg"
 export const aboutStory = {
   badge: "Our Story",
 

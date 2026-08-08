@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 
 import { gallery } from "../../../data/gallery";
-import { videos } from "../../../data/videos";
+import { videos } from "../../../data/gallery";
 
 import { GalleryPreviewCard } from "./GalleryPreviewCard";
 import { MediaModal } from "../../gallery/MediaModal";

@@ -6,7 +6,7 @@ import {
 } from "../../Shared";
 import { Modal } from "./Modals";
 
-import { sponsorshipOptions } from "../Data/sponsorshipOptions";
+import { sponsorshipOptions } from "../../../data/about";
 
 export const SponsorsModal = ({
   isOpen,

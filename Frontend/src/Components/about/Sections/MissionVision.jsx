@@ -5,8 +5,7 @@ import {
   IconCircle,
   SectionHeader,
 } from "../../Shared";
-
-import { missionVision } from "../Data/missionVision";
+import { missionVision } from "../../../data/about";
 
 export const MissionVision = () => {
   const MissionIcon = missionVision.mission.icon;

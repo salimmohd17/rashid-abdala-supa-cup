@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { results } from "../../../data";
+import { results } from "../../../data/matches";
 import { ResultsGrid } from ".";
 import { SectionHeader } from "../../Shared";
 

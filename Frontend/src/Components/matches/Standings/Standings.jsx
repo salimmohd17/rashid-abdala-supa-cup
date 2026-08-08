@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { standings } from "../../../data";
+import { standings } from "../../../data/matches";
 import { SectionHeader } from "../../Shared";
 
 import {

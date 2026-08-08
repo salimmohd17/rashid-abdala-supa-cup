@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa6";
 
-import { fixtures } from "../../../data/fixtures";
+import { fixtures } from "../../../data/matches";
 
 import { SectionHeader } from "../../Shared";
 import { MatchCard } from ".";

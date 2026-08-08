@@ -7,7 +7,7 @@ import {
 
 import { ProfileModal } from "../modals/ProfileModal";
 
-import { organizers } from "../Data/organizers";
+import { organizers } from "../../../data/about";
 import { OrganizerCard } from "../cards/OrganizerCard";
 
 export const Organizers = () => {

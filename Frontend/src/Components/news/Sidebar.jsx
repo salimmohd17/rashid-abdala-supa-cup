@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { teams } from "../../data/teams";
-import { fixtures } from "../../data/fixtures";
-import { tournament } from "../../data/tournament";
+import { teams } from "../../data/matches";
+import { fixtures } from "../../data/matches";
+import { tournament } from "../../data/matches";
 import {
   FaArrowRight,
   FaCalendarAlt,

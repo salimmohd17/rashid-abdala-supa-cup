@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { FaCalendarAlt } from "react-icons/fa";
 
-import { fixtures } from "../../../data";
+import { fixtures } from "../../../data/matches";
 
 import { SectionHeader } from "../../Shared";
 import { FixtureGrid } from ".";

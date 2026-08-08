@@ -1,86 +1,225 @@
-import { motion } from "framer-motion";
-import { FaTrophy, FaMapMarkerAlt } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import {
+  FaArrowRight,
+  FaCalendarAlt,
+  FaTrophy,
+  FaUsers,
+} from "react-icons/fa";
 
-export const LegacyCard = ({ legacy, index = 0 }) => {
-  const {
-    year,
-    champion,
-    runnerUp,
-    finalScore,
-    venue,
-  } = legacy;
+export const LegacyCard = ({ team }) => {
+  const navigate = useNavigate();
+
+  if (!team) return null;
+
+  const getStat = (label) =>
+    team.stats?.find((stat) => stat.label === label)?.value ?? "-";
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.15,
-      }}
-      whileHover={{ y: -6 }}
-      className="group h-full rounded-2xl border border-slate-100 bg-white p-6 shadow-lg transition-all duration-300 hover:shadow-2xl"
+    <article
+      className="
+        group
+        flex
+        h-full
+        flex-col
+        overflow-hidden
+        rounded-3xl
+        border
+        border-slate-200
+        bg-white
+        shadow-lg
+        transition-all
+        duration-500
+        hover:-translate-y-3
+        hover:border-amber-200
+        hover:shadow-2xl
+      "
     >
-      {/* Trophy */}
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100">
-        <FaTrophy className="text-2xl text-amber-500" />
+
+      {/* Champion Banner */}
+
+      <div
+        className="
+          flex
+          items-center
+          justify-center
+          gap-2
+          bg-gradient-to-r
+          from-amber-500
+          to-yellow-500
+          py-4
+          font-bold
+          tracking-wide
+          text-white
+        "
+      >
+        <FaTrophy />
+
+        {team.year} Champions
       </div>
 
-      {/* Divider */}
-      <div className="mx-auto mt-4 h-1 w-12 rounded-full bg-amber-400"></div>
+      {/* Logo */}
 
-      {/* Year */}
-      <h3 className="mt-4 text-center text-2xl font-bold text-slate-900">
-        {year}
-      </h3>
+      <div className="mt-8 flex justify-center">
 
-      {/* Champion */}
-      <div className="mt-5 flex flex-col items-center">
-        <img
-          src={champion.logo}
-          alt={champion.name}
-          className="h-16 w-16 rounded-full border-4 border-amber-100 object-cover"
-        />
+        <div
+          className="
+            rounded-full
+            border-4
+            border-amber-100
+            bg-white
+            p-2
+            shadow-lg
+          "
+        >
 
-        <p className="mt-3 text-lg font-bold text-slate-900">
-          {champion.name}
+          <img
+            src={team.logo}
+            alt={team.team}
+            className="
+              h-28
+              w-28
+              rounded-full
+              object-contain
+              transition-transform
+              duration-500
+              group-hover:scale-110
+            "
+          />
+
+        </div>
+
+      </div>
+
+      {/* Name */}
+
+      <div className="px-6 pt-6 text-center">
+
+        <h2 className="text-2xl font-black text-slate-900">
+          {team.team}
+        </h2>
+
+        <p className="mt-2 italic text-amber-500">
+          "{team.slogan}"
         </p>
 
-        <span className="text-xs font-semibold uppercase tracking-widest text-amber-500">
-          Champion
-        </span>
       </div>
 
-      {/* Match Details */}
-      <div className="mt-5 space-y-3 border-t border-slate-100 pt-4">
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-slate-500">Runner-up</span>
+      {/* Information */}
 
-          <span className="font-semibold text-slate-700">
-            {runnerUp.name}
-          </span>
+      <div className="flex-1 px-6 py-8 space-y-4">
+
+        <Info
+          icon={<FaCalendarAlt />}
+          label="Founded"
+          value={team.founded}
+        />
+
+        <Info
+          icon={<FaUsers />}
+          label="Coach"
+          value={team.coach}
+        />
+
+        {/* Stats */}
+
+        <div className="grid grid-cols-2 gap-4 pt-3">
+
+          <StatCard
+            title="Wins"
+            value={getStat("Wins")}
+          />
+
+          <StatCard
+            title="Goals"
+            value={getStat("Goals")}
+          />
+
         </div>
 
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-slate-500">Final Score</span>
-
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-800">
-            {finalScore}
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-sm text-slate-500">
-            <FaMapMarkerAlt className="text-amber-500" />
-            Venue
-          </span>
-
-          <span className="text-right text-sm font-medium text-slate-700">
-            {venue}
-          </span>
-        </div>
       </div>
-    </motion.article>
+
+      {/* Button */}
+
+      <div className="px-6 pb-6">
+
+        <button
+          onClick={() =>
+            navigate(`/honors/champions/${team.id}`)
+          }
+          className="
+            flex
+            w-full
+            items-center
+            justify-center
+            gap-3
+            rounded-xl
+            bg-amber-500
+            py-3.5
+            font-semibold
+            text-white
+            transition-all
+            duration-300
+            hover:scale-[1.02]
+            hover:bg-amber-600
+          "
+        >
+          View Champion
+
+          <FaArrowRight />
+
+        </button>
+
+      </div>
+
+    </article>
   );
 };
+
+const Info = ({
+  icon,
+  label,
+  value,
+}) => (
+  <div className="flex items-center justify-between">
+
+    <span className="flex items-center gap-2 text-slate-500">
+
+      {icon}
+
+      {label}
+
+    </span>
+
+    <span className="font-bold text-slate-900">
+      {value}
+    </span>
+
+  </div>
+);
+
+const StatCard = ({
+  title,
+  value,
+}) => (
+  <div
+    className="
+      rounded-xl
+      bg-slate-50
+      p-4
+      text-center
+      transition
+      duration-300
+      hover:bg-amber-50
+    "
+  >
+
+    <p className="text-xs uppercase tracking-wider text-slate-500">
+      {title}
+    </p>
+
+    <p className="mt-2 text-2xl font-black text-slate-900">
+      {value}
+    </p>
+
+  </div>
+);

@@ -5,7 +5,7 @@ import {
   SectionHeader,
 } from "../../Shared";
 
-import { aboutStory } from "../Data/aboutStory";
+import { aboutStory } from "../../../data/about";
 
 export const AboutStory = () => {
   return (

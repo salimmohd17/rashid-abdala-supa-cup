@@ -1,0 +1,7 @@
+export *from "./aboutStory"
+export *from "./legacy"
+export *from "./missionVision"
+export *from "./organizers"
+export *from "./partners"
+export *from "./sponsorshipOptions"
+export *from "./tournamentStats"

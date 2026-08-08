@@ -1,3 +1,9 @@
+import rashidFoundation from "../../assets/images/sponsors/rashidfoundation.jpg";
+import shabiki from "../../assets/images/sponsors/shabiki.png";
+import dreamline from "../../assets/images/sponsors/dreamline.jpg";
+import safaricom from "../../assets/images/sponsors/safaricom.png";
+import kwale from "../../assets/images/sponsors/kwale.png";
+import fkf from "../../assets/images/sponsors/fkf.jpg";
 export const partners = [
   {
     id: 1,
@@ -6,7 +12,7 @@ export const partners = [
 
     category: "Title Sponsor",
 
-    logo: "/images/partners/foundation.png",
+    logo: rashidFoundation,
 
     website: "#",
   },
@@ -18,7 +24,7 @@ export const partners = [
 
     category: "Technology Partner",
 
-    logo: "/images/partners/safaricom.png",
+    logo: safaricom,
 
     website: "#",
   },
@@ -30,7 +36,7 @@ export const partners = [
 
     category: "Transport Partner",
 
-    logo: "/images/partners/dreamline.png",
+    logo:dreamline,
 
     website: "#",
   },
@@ -42,7 +48,7 @@ export const partners = [
 
     category: "Sports Partner",
 
-    logo: "/images/partners/shabiki.png",
+    logo: shabiki,
 
     website: "#",
   },
@@ -54,7 +60,7 @@ export const partners = [
 
     category: "Government Partner",
 
-    logo: "/images/partners/kwale.png",
+    logo: kwale,
 
     website: "#",
   },
@@ -66,7 +72,7 @@ export const partners = [
 
     category: "Football Partner",
 
-    logo: "/images/partners/fkf.png",
+    logo: fkf,
 
     website: "#",
   },

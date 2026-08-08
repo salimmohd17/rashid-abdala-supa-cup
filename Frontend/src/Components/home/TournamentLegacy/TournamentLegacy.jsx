@@ -3,7 +3,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 
 import { LegacyCard } from ".";
-import { tournamentLegacy } from "../../../constants";
+import { champions } from "../../../data/honor";
 import { SectionHeader } from "../../Shared";
 
 export const TournamentLegacy = () => {
@@ -24,13 +24,18 @@ export const TournamentLegacy = () => {
 
         {/* Legacy Cards */}
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {tournamentLegacy.map((legacy, index) => (
-            <LegacyCard
-              key={legacy.id}
-              legacy={legacy}
-              index={index}
-            />
-          ))}
+          {champions.map((team, index) => (
+          
+                    <div 
+                      key={team.id}
+                      delay={index * 0.08}
+                    >
+          
+                      <LegacyCard team={team} />
+          
+                    </div>
+          
+                  ))}
         </div>
 
         {/* CTA */}

@@ -7,7 +7,7 @@ import {
 
 import { PageHero } from "../../Components/Shared";
 
-import { tournamentStats } from "../../data/tournament";
+import { tournamentStats } from "../../data/matches";
 
 export const Contact = () => {
   return (

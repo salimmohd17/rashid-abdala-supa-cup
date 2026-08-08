@@ -11,7 +11,7 @@ import {
 
 import { motion } from "framer-motion";
 
-import { matchesTabs } from "../../../data";
+import { matchesTabs } from "../../../data/matches";
 
 import {
   TabLinks,

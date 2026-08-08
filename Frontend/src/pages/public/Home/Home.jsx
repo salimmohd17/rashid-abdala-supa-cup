@@ -5,9 +5,9 @@ import {
   LatestNews,
   TournamentLegacy,
   GalleryPreview,
-  Sponsors,
   CallToAction,
 } from "../../../Components/home";
+import { Partners } from "../../../Components/about/sections/Partners";
 
 import { AnimatedSection } from "../../../Components/Shared";
 
@@ -37,7 +37,7 @@ const Home = () => {
       </AnimatedSection>
 
       <AnimatedSection delay={0.5}>
-        <Sponsors />
+        <Partners />
       </AnimatedSection>
 
       <AnimatedSection delay={0.6}>

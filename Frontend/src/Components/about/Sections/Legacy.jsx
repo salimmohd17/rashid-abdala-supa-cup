@@ -7,7 +7,7 @@ import {
   SectionHeader,
 } from "../../Shared";
 
-import { legacy } from "../Data/legacy";
+import { legacy } from "../../../data/about";
 import { LegacyCard } from "../cards/LegacyCard";
 
 export const Legacy = () => {

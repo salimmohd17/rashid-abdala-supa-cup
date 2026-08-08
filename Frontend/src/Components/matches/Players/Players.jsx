@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { players } from "../../../data";
+import { players } from "../../../data/matches";
 
 import { SectionHeader } from "../../Shared";
 import { PlayersGrid } from ".";

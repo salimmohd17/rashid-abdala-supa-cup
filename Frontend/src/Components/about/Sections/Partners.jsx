@@ -3,7 +3,7 @@ import {
   SectionHeader,
 } from "../../Shared";
 
-import { partners } from "../Data/partners";
+import { partners } from "../../../data/about";
 import { PartnerCard } from "../cards/PartnerCard";
 
 export const Partners = () => {

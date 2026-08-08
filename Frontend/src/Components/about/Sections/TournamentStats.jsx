@@ -3,7 +3,7 @@ import {
   SectionHeader,
 } from "../../Shared";
 
-import { tournamentStats } from "../Data/tournamentStats";
+import { tournamentStats } from "../../../data/about";
 import { StatCard } from "../cards/StatCard";
 
 export const TournamentStats = () => {

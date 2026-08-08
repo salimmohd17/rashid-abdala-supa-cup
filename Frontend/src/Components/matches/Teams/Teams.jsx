@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { teams } from "../../../data";
+import { teams } from "../../../data/matches";
 import { SectionHeader } from "../../Shared";
 import { TeamsGrid } from ".";
 
