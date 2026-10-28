@@ -1,114 +1,54 @@
-const PLAYER_PHOTO = "/images/logo/placeholder-player.jpg";
-const TEAM_LOGO = "/images/logo/placeholder-logo.jpg";
+import { results } from "../matches/results";
+import { players } from "../matches/players";
 
-export const cleanSheets = [
-  {
-    id: 1,
-    player: "Bakari Said",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Tiwi Stars",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 4,
-  },
+const keeperCleanSheets = {};
+const keeperAppearances = {};
 
-  {
-    id: 2,
-    player: "Mohamed Ali",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Ukunda FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 3,
-  },
+const goalkeepers = players.filter(p => p.position === "Goalkeeper");
 
-  {
-    id: 3,
-    player: "Abdallah Omar",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Kombani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 3,
-  },
+goalkeepers.forEach(k => {
+  keeperCleanSheets[k.id] = 0;
+  keeperAppearances[k.id] = 0;
+});
 
-  {
-    id: 4,
-    player: "John Mwangi",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Msambweni FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 2,
-  },
+results.forEach(match => {
+  if (match.status === "Finished" && match.lineups) {
+    const teamOneKeepers = match.lineups.teamOne.filter(id => {
+      const p = players.find(player => player.id === id);
+      return p && p.position === "Goalkeeper";
+    });
+    const teamTwoKeepers = match.lineups.teamTwo.filter(id => {
+      const p = players.find(player => player.id === id);
+      return p && p.position === "Goalkeeper";
+    });
 
-  {
-    id: 5,
-    player: "Hassan Juma",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Diani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 2,
-  },
+    teamOneKeepers.forEach(id => {
+      if (keeperAppearances[id] !== undefined) keeperAppearances[id]++;
+      if (match.scoreTwo === 0) {
+        if (keeperCleanSheets[id] !== undefined) keeperCleanSheets[id]++;
+      }
+    });
 
-  {
-    id: 6,
-    player: "Ali Salim",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Waa FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 2,
-  },
+    teamTwoKeepers.forEach(id => {
+      if (keeperAppearances[id] !== undefined) keeperAppearances[id]++;
+      if (match.scoreOne === 0) {
+        if (keeperCleanSheets[id] !== undefined) keeperCleanSheets[id]++;
+      }
+    });
+  }
+});
 
-  {
-    id: 7,
-    player: "Rashid Suleiman",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Gombato FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 1,
-  },
-
-  {
-    id: 8,
-    player: "Omar Bakari",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Mvindeni FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 1,
-  },
-
-  {
-    id: 9,
-    player: "Issa Mohamed",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Kombani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 1,
-  },
-
-  {
-    id: 10,
-    player: "Salim Hassan",
-    photo: PLAYER_PHOTO,
-    position: "Goalkeeper",
-    team: "Ukunda FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    cleanSheets: 1,
-  },
-];
+export const cleanSheets = goalkeepers
+  .map(k => ({
+    id: k.id,
+    player: k.name,
+    photo: k.photo,
+    position: k.position,
+    team: k.team.name,
+    logo: k.team.logo,
+    matches: keeperAppearances[k.id] || 0,
+    cleanSheets: keeperCleanSheets[k.id] || 0
+  }))
+  .filter(k => k.cleanSheets > 0)
+  .sort((a, b) => b.cleanSheets - a.cleanSheets || a.matches - b.matches || a.player.localeCompare(b.player))
+  .slice(0, 10);

@@ -2,13 +2,20 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa6";
 
-import { fixtures } from "../../../data/matches";
+import { fixtures as staticFixtures } from "../../../data/matches";
+import { useTournament } from "../../../context/TournamentContext";
 
 import { SectionHeader } from "../../Shared";
 import { MatchCard } from ".";
 
 export const FeaturedMatches = () => {
-  const featuredFixtures = fixtures.slice(0, 3);
+  const { matches: contextMatches } = useTournament();
+
+  const activeFixtures = contextMatches
+    ? contextMatches.filter((m) => m.status === "Upcoming" || m.status === "Scheduled")
+    : staticFixtures;
+
+  const featuredFixtures = activeFixtures.slice(0, 3);
 
   return (
     <motion.section
@@ -19,7 +26,6 @@ export const FeaturedMatches = () => {
       transition={{ duration: 0.6 }}
     >
       <div className="mx-auto max-w-7xl px-6">
-
         <SectionHeader
           title="Featured Matches"
           description="Catch the biggest upcoming fixtures of the Rashid Abdallah Super Cup and never miss the action."
@@ -41,11 +47,9 @@ export const FeaturedMatches = () => {
             className="group inline-flex items-center gap-3 rounded-xl bg-amber-500 px-7 py-3.5 font-semibold text-white shadow-lg shadow-amber-500/30 transition-all duration-300 hover:-translate-y-1 hover:bg-amber-600"
           >
             View All Fixtures
-
             <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
-
       </div>
     </motion.section>
   );

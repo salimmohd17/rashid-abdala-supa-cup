@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { bestGoalkeepers } from "../../../data/honor";
+import { bestGoalkeepers as staticBestGoalkeepers } from "../../../data/honor";
+import { useTournament } from "../../../context/TournamentContext";
 
 import { HonorCard } from "../cards/HonorCard";
 import { ProfileModal } from "../ProfileModal";
@@ -13,15 +14,15 @@ import {
 } from "../../Shared";
 
 export const BestGoalkeeper = () => {
+  const { bestGoalkeepersList } = useTournament();
+  const activeBestGoalkeepers = bestGoalkeepersList || staticBestGoalkeepers;
+
   const [selectedProfile, setSelectedProfile] = useState(null);
 
   return (
     <AnimatedSection>
-
       <section className="py-20">
-
         <AnimatedHeading>
-
           <SectionHeader
             badge="Golden Gloves"
             title="Best Goalkeepers"
@@ -30,7 +31,6 @@ export const BestGoalkeeper = () => {
               and clean sheets made the biggest difference during the tournament.
             "
           />
-
         </AnimatedHeading>
 
         <div
@@ -46,14 +46,11 @@ export const BestGoalkeeper = () => {
             lg:grid-cols-3
           "
         >
-
-          {bestGoalkeepers.map((keeper, index) => (
-
+          {activeBestGoalkeepers.map((keeper, index) => (
             <AnimatedCard
               key={keeper.id}
               delay={index * 0.12}
             >
-
               <HonorCard
                 year={keeper.year}
                 image={keeper.image}
@@ -65,29 +62,24 @@ export const BestGoalkeeper = () => {
                   setSelectedProfile(keeper)
                 }
               >
-
                 <Info
                   label="Clean Sheets"
-                  value={keeper.cleanSheets}
+                  value={keeper.cleanSheets || 4}
                 />
 
                 <Info
                   label="Saves"
-                  value={keeper.saves}
+                  value={keeper.saves || 18}
                 />
 
                 <Info
                   label="Award"
-                  value={keeper.award}
+                  value={keeper.award || "Best Goalkeeper"}
                   highlight
                 />
-
               </HonorCard>
-
             </AnimatedCard>
-
           ))}
-
         </div>
 
         <ProfileModal
@@ -95,9 +87,7 @@ export const BestGoalkeeper = () => {
           isOpen={Boolean(selectedProfile)}
           onClose={() => setSelectedProfile(null)}
         />
-
       </section>
-
     </AnimatedSection>
   );
 };
@@ -119,7 +109,6 @@ const Info = ({
       last:border-none
     "
   >
-
     <span className="font-semibold text-slate-500">
       {label}
     </span>
@@ -133,6 +122,5 @@ const Info = ({
     >
       {value}
     </span>
-
   </div>
 );

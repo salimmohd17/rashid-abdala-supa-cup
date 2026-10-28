@@ -1,114 +1,48 @@
-const PLAYER_PHOTO = "/images/logo/placeholder-player.jpg";
-const TEAM_LOGO = "/images/logo/placeholder-logo.jpg";
+import { results } from "../matches/results";
+import { players } from "../matches/players";
 
-export const topScorers = [
-  {
-    id: 1,
-    player: "Rashid Mohamed",
-    photo: PLAYER_PHOTO,
-    position: "Forward",
-    team: "Ukunda FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 8,
-  },
+const playerGoals = {};
+const playerAppearances = {};
 
-  {
-    id: 2,
-    player: "Ali Hassan",
-    photo: PLAYER_PHOTO,
-    position: "Forward",
-    team: "Tiwi Stars",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 6,
-  },
+players.forEach(p => {
+  playerGoals[p.id] = 0;
+  playerAppearances[p.id] = 0;
+});
 
-  {
-    id: 3,
-    player: "Omar Salim",
-    photo: PLAYER_PHOTO,
-    position: "Forward",
-    team: "Kombani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 5,
-  },
+results.forEach(match => {
+  if (match.status === "Finished") {
+    if (match.lineups) {
+      const allPlayersInMatch = [
+        ...(match.lineups.teamOne || []),
+        ...(match.lineups.teamTwo || [])
+      ];
+      allPlayersInMatch.forEach(id => {
+        if (playerAppearances[id] !== undefined) {
+          playerAppearances[id]++;
+        }
+      });
+    }
+    if (match.goals) {
+      match.goals.forEach(g => {
+        if (playerGoals[g.scorerId] !== undefined) {
+          playerGoals[g.scorerId]++;
+        }
+      });
+    }
+  }
+});
 
-  {
-    id: 4,
-    player: "Mohamed Said",
-    photo: PLAYER_PHOTO,
-    position: "Forward",
-    team: "Diani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 4,
-  },
-
-  {
-    id: 5,
-    player: "John Mwangi",
-    photo: PLAYER_PHOTO,
-    position: "Midfielder",
-    team: "Msambweni FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 4,
-  },
-
-  {
-    id: 6,
-    player: "Abdi Omar",
-    photo: PLAYER_PHOTO,
-    position: "Forward",
-    team: "Waa FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 3,
-  },
-
-  {
-    id: 7,
-    player: "Issa Juma",
-    photo: PLAYER_PHOTO,
-    position: "Winger",
-    team: "Ukunda FC",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 3,
-  },
-
-  {
-    id: 8,
-    player: "Ali Mwarabu",
-    photo: PLAYER_PHOTO,
-    position: "Forward",
-    team: "Tiwi Stars",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 2,
-  },
-
-  {
-    id: 9,
-    player: "Bakari Ali",
-    photo: PLAYER_PHOTO,
-    position: "Midfielder",
-    team: "Diani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 2,
-  },
-
-  {
-    id: 10,
-    player: "Hassan Suleiman",
-    photo: PLAYER_PHOTO,
-    position: "Striker",
-    team: "Kombani United",
-    logo: TEAM_LOGO,
-    matches: 5,
-    goals: 2,
-  },
-];
+export const topScorers = players
+  .map(p => ({
+    id: p.id,
+    player: p.name,
+    photo: p.photo,
+    position: p.position,
+    team: p.team.name,
+    logo: p.team.logo,
+    matches: playerAppearances[p.id] || 0,
+    goals: playerGoals[p.id] || 0
+  }))
+  .filter(p => p.goals > 0)
+  .sort((a, b) => b.goals - a.goals || a.matches - b.matches || a.player.localeCompare(b.player))
+  .slice(0, 10);

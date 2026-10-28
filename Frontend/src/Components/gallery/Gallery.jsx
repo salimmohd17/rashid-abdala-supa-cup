@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 
-import { gallery, videos } from "../../data";
+import { gallery as staticGallery, videos as staticVideos } from "../../data";
+import { useTournament } from "../../context/TournamentContext";
 
 import {
   GalleryTabs,
@@ -13,15 +14,17 @@ import {
 import { PageHero } from "../Shared";
 
 export const Gallery = () => {
-  const [activeTab, setActiveTab] = useState("photos");
+  const { galleryList, videosList } = useTournament();
 
+  const photosData = galleryList || staticGallery;
+  const videosData = videosList || staticVideos;
+
+  const [activeTab, setActiveTab] = useState("photos");
   const [selectedMedia, setSelectedMedia] = useState(null);
 
   return (
     <main className="bg-slate-50">
-
       {/* Hero */}
-
       <PageHero
         badge="Tournament Memories"
         title="Gallery"
@@ -30,14 +33,12 @@ export const Gallery = () => {
       />
 
       {/* Content */}
-
       <section className="mx-auto max-w-7xl px-6 py-20">
-
         <GalleryTabs
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          photoCount={gallery.length}
-          videoCount={videos.length}
+          photoCount={photosData.length}
+          videoCount={videosData.length}
         />
 
         <motion.div
@@ -48,7 +49,7 @@ export const Gallery = () => {
         >
           {activeTab === "photos" ? (
             <GalleryGrid
-              photos={gallery}
+              photos={photosData}
               onImageClick={(photo) =>
                 setSelectedMedia({
                   type: "photo",
@@ -58,7 +59,7 @@ export const Gallery = () => {
             />
           ) : (
             <VideoGrid
-              videos={videos}
+              videos={videosData}
               onVideoClick={(video) =>
                 setSelectedMedia({
                   type: "video",
@@ -72,13 +73,11 @@ export const Gallery = () => {
         <MediaModal
           isOpen={selectedMedia !== null}
           media={selectedMedia}
-          photos={gallery}
+          photos={photosData}
           setSelectedMedia={setSelectedMedia}
           onClose={() => setSelectedMedia(null)}
         />
-
       </section>
-
     </main>
   );
 };

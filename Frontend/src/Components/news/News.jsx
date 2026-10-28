@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
-import { news, newsCategories } from "../../data/news";
+import { news as staticNews, newsCategories } from "../../data/news";
+import { useTournament } from "../../context/TournamentContext";
 
 import {
   FeaturedNews,
@@ -14,22 +15,24 @@ import {
 import { PageHero } from "../Shared";
 
 export const News = () => {
+  const { newsList } = useTournament();
+  const activeNews = newsList || staticNews;
+
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
 
   const newsPerPage = 6;
 
-  const featuredArticle = news.find(
+  const featuredArticle = activeNews.find(
     (article) => article.featured && article.published
-  );
+  ) || activeNews[0];
 
   const publishedNews = useMemo(
     () =>
-      news.filter(
-        (article) =>
-          article.published && !article.featured
+      activeNews.filter(
+        (article) => article.published && article.id !== featuredArticle?.id
       ),
-    []
+    [activeNews, featuredArticle]
   );
 
   const filteredNews = useMemo(() => {
@@ -38,8 +41,7 @@ export const News = () => {
     }
 
     return publishedNews.filter(
-      (article) =>
-        article.category === activeCategory
+      (article) => article.category === activeCategory
     );
   }, [activeCategory, publishedNews]);
 
@@ -51,8 +53,7 @@ export const News = () => {
     newsCategories.forEach((category) => {
       if (category !== "All") {
         counts[category] = publishedNews.filter(
-          (article) =>
-            article.category === category
+          (article) => article.category === category
         ).length;
       }
     });
@@ -75,9 +76,7 @@ export const News = () => {
 
   return (
     <main className="bg-slate-50">
-
       {/* Hero */}
-
       <PageHero
         badge="Rashid Abdalla Supacup"
         title="Tournament News"
@@ -86,16 +85,13 @@ export const News = () => {
       />
 
       {/* Main Content */}
-
       <motion.div
         className="mx-auto max-w-7xl px-6 py-16"
         initial={{ opacity: 0, y: 25 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-
         {/* Featured */}
-
         {featuredArticle && (
           <section className="mb-14">
             <FeaturedNews article={featuredArticle} />
@@ -103,7 +99,6 @@ export const News = () => {
         )}
 
         {/* Categories */}
-
         <CategoryFilter
           categories={newsCategories}
           categoryCounts={categoryCounts}
@@ -112,18 +107,12 @@ export const News = () => {
         />
 
         {/* Content */}
-
         <section className="mt-12 grid gap-10 lg:grid-cols-3">
-
           {/* News Grid */}
-
           <div className="lg:col-span-2">
-
             {paginatedNews.length > 0 ? (
               <>
-                <NewsGrid
-                  articles={paginatedNews}
-                />
+                <NewsGrid articles={paginatedNews} />
 
                 <Pagination
                   currentPage={currentPage}
@@ -133,7 +122,6 @@ export const News = () => {
               </>
             ) : (
               <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-20 text-center">
-
                 <h3 className="text-xl font-semibold text-slate-800">
                   No articles found
                 </h3>
@@ -141,22 +129,16 @@ export const News = () => {
                 <p className="mt-3 text-slate-500">
                   There are currently no news articles in this category.
                 </p>
-
               </div>
             )}
-
           </div>
 
           {/* Sidebar */}
-
           <aside className="hidden lg:block">
             <Sidebar latestNews={publishedNews} />
           </aside>
-
         </section>
-
       </motion.div>
-
     </main>
   );
 };

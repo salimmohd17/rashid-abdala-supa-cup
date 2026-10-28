@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { bestPlayers } from "../../../data/honor";
+import { bestPlayers as staticBestPlayers } from "../../../data/honor";
+import { useTournament } from "../../../context/TournamentContext";
 
 import { HonorCard } from "../cards/HonorCard";
 import { ProfileModal } from "../ProfileModal";
@@ -13,15 +14,15 @@ import {
 } from "../../Shared";
 
 export const BestPlayer = () => {
+  const { bestPlayersList } = useTournament();
+  const activeBestPlayers = bestPlayersList || staticBestPlayers;
+
   const [selectedProfile, setSelectedProfile] = useState(null);
 
   return (
     <AnimatedSection>
-
       <section className="py-20">
-
         <AnimatedHeading>
-
           <SectionHeader
             badge="Best Player"
             title="Tournament MVPs"
@@ -30,7 +31,6 @@ export const BestPlayer = () => {
               their teams and entertained football fans throughout the tournament.
             "
           />
-
         </AnimatedHeading>
 
         <div
@@ -46,14 +46,11 @@ export const BestPlayer = () => {
             lg:grid-cols-3
           "
         >
-
-          {bestPlayers.map((player, index) => (
-
+          {activeBestPlayers.map((player, index) => (
             <AnimatedCard
               key={player.id}
               delay={index * 0.12}
             >
-
               <HonorCard
                 year={player.year}
                 image={player.image}
@@ -65,7 +62,6 @@ export const BestPlayer = () => {
                   setSelectedProfile(player)
                 }
               >
-
                 <Info
                   label="Position"
                   value={player.position}
@@ -86,13 +82,9 @@ export const BestPlayer = () => {
                   label="Assists"
                   value={player.assists}
                 />
-
               </HonorCard>
-
             </AnimatedCard>
-
           ))}
-
         </div>
 
         <ProfileModal
@@ -100,9 +92,7 @@ export const BestPlayer = () => {
           isOpen={Boolean(selectedProfile)}
           onClose={() => setSelectedProfile(null)}
         />
-
       </section>
-
     </AnimatedSection>
   );
 };
@@ -124,7 +114,6 @@ const Info = ({
       last:border-none
     "
   >
-
     <span className="font-semibold text-slate-500">
       {label}
     </span>
@@ -138,6 +127,5 @@ const Info = ({
     >
       {value}
     </span>
-
   </div>
 );

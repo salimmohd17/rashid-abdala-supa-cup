@@ -1,19 +1,19 @@
 import { AnimatedCard, AnimatedSection } from "../../Shared";
-
-import { champions } from "../../../data/honor";
-
+import { champions as staticChampions } from "../../../data/honor";
+import { useTournament } from "../../../context/TournamentContext";
 import { ChampionCard } from "../cards/ChampionCard";
 import { SectionHeader } from "../SectionHeader";
 
 export const Champions = () => {
+  const { championsList } = useTournament();
+  const activeChampions = championsList || staticChampions;
+
   return (
     <section
       id="champions-section"
       className="py-24"
     >
-
       <AnimatedSection>
-
         <SectionHeader
           badge="Champions"
           title="Rashid Abdalla Super Cup Winners"
@@ -22,7 +22,6 @@ export const Champions = () => {
             created history in the tournament.
           "
         />
-
       </AnimatedSection>
 
       <div
@@ -34,22 +33,15 @@ export const Champions = () => {
           xl:grid-cols-3
         "
       >
-
-        {champions.map((team, index) => (
-
+        {activeChampions.map((team, index) => (
           <AnimatedCard
             key={team.id}
             delay={index * 0.08}
           >
-
             <ChampionCard team={team} />
-
           </AnimatedCard>
-
         ))}
-
       </div>
-
     </section>
   );
 };

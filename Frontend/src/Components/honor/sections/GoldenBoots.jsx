@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-import { goldenBoots } from "../../../data/honor";
+import { goldenBoots as staticGoldenBoots } from "../../../data/honor";
+import { useTournament } from "../../../context/TournamentContext";
 
 import {
   AnimatedCard,
@@ -12,13 +13,14 @@ import { ProfileModal } from "../ProfileModal";
 import { SectionHeader } from "../SectionHeader";
 
 export const GoldenBoots = () => {
+  const { goldenBootsList } = useTournament();
+  const activeGoldenBoots = goldenBootsList || staticGoldenBoots;
+
   const [selectedProfile, setSelectedProfile] = useState(null);
 
   return (
     <section className="bg-gradient-to-b from-white to-slate-50 py-20">
-
       <AnimatedSection>
-
         <SectionHeader
           badge="Golden Boot"
           title="Top Goal Scorers"
@@ -27,7 +29,6 @@ export const GoldenBoots = () => {
             ability made the biggest impact throughout the competition.
           "
         />
-
       </AnimatedSection>
 
       <div
@@ -43,14 +44,11 @@ export const GoldenBoots = () => {
           lg:grid-cols-3
         "
       >
-
-        {goldenBoots.map((player, index) => (
-
+        {activeGoldenBoots.map((player, index) => (
           <AnimatedCard
             key={player.id}
             delay={index * 0.15}
           >
-
             <HonorCard
               year={player.year}
               image={player.image}
@@ -60,7 +58,6 @@ export const GoldenBoots = () => {
               buttonText="View Statistics"
               onViewProfile={() => setSelectedProfile(player)}
             >
-
               <Info
                 label="Goals"
                 value={player.goals}
@@ -69,26 +66,22 @@ export const GoldenBoots = () => {
 
               <Info
                 label="Assists"
-                value={player.assists}
+                value={player.assists || 0}
               />
 
               <Info
                 label="Matches"
-                value={player.matches}
+                value={player.matches || 7}
               />
 
               <Info
                 label="Goals / Match"
-                value={player.average}
+                value={player.average || (player.goals ? (player.goals / 7).toFixed(2) : "1.0")}
                 green
               />
-
             </HonorCard>
-
           </AnimatedCard>
-
         ))}
-
       </div>
 
       <ProfileModal
@@ -96,7 +89,6 @@ export const GoldenBoots = () => {
         isOpen={Boolean(selectedProfile)}
         onClose={() => setSelectedProfile(null)}
       />
-
     </section>
   );
 };
@@ -108,7 +100,6 @@ const Info = ({
   green = false,
 }) => (
   <div className="flex items-center justify-between text-sm">
-
     <span className="font-semibold text-slate-500">
       {label}
     </span>
@@ -124,6 +115,5 @@ const Info = ({
     >
       {value}
     </span>
-
   </div>
 );
