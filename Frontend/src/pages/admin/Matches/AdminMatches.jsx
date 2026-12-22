@@ -11,6 +11,8 @@ export const AdminMatches = () => {
   const [scoreOne, setScoreOne] = useState(0);
   const [scoreTwo, setScoreTwo] = useState(0);
   const [status, setStatus] = useState("Finished");
+  const [streamUrl, setStreamUrl] = useState("");
+  const [replayUrl, setReplayUrl] = useState("");
   const [goals, setGoals] = useState([]);
   
   // New goal entry state
@@ -28,6 +30,7 @@ export const AdminMatches = () => {
   const [newVenue, setNewVenue] = useState("Ukunda Grounds");
 
   const filteredMatches = matches.filter((m) => {
+    if (filter === "LIVE") return m.status === "Live";
     if (filter === "UPCOMING") return m.status === "Upcoming" || m.status === "Scheduled";
     if (filter === "FINISHED") return m.status === "Finished";
     return true;
@@ -38,6 +41,8 @@ export const AdminMatches = () => {
     setScoreOne(match.scoreOne ?? 0);
     setScoreTwo(match.scoreTwo ?? 0);
     setStatus(match.status || "Finished");
+    setStreamUrl(match.streamUrl || "");
+    setReplayUrl(match.replayUrl || "");
     setGoals(match.goals ? [...match.goals] : []);
   };
 
@@ -65,6 +70,8 @@ export const AdminMatches = () => {
       scoreOne: parseInt(scoreOne),
       scoreTwo: parseInt(scoreTwo),
       status: status,
+      streamUrl: streamUrl.trim(),
+      replayUrl: replayUrl.trim(),
       goals: goals
     });
 
@@ -113,7 +120,7 @@ export const AdminMatches = () => {
 
           {/* Filter Pills */}
           <div className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800">
-            {["ALL", "UPCOMING", "FINISHED"].map((f) => (
+            {["ALL", "LIVE", "UPCOMING", "FINISHED"].map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
@@ -146,6 +153,8 @@ export const AdminMatches = () => {
                   className={`text-xs font-bold px-3 py-1.5 rounded-xl ${
                     isFinished
                       ? "bg-green-500/10 text-green-400 border border-green-500/20"
+                      : match.status === "Live"
+                      ? "bg-red-500/10 text-red-400 border border-red-500/20"
                       : "bg-amber-500/10 text-amber-400 border border-amber-500/20"
                   }`}
                 >
@@ -335,8 +344,40 @@ export const AdminMatches = () => {
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 px-4 text-sm text-white focus:outline-none focus:border-amber-500"
                 >
                   <option value="Finished">Finished</option>
+                  <option value="Live">Live</option>
                   <option value="Upcoming">Upcoming</option>
                 </select>
+              </div>
+
+              {/* Stream & Replay Links */}
+              <div className="space-y-3 bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                <p className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                  Live Stream & Replay (YouTube / Facebook)
+                </p>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                    Live Stream URL
+                  </label>
+                  <input
+                    type="url"
+                    value={streamUrl}
+                    onChange={(e) => setStreamUrl(e.target.value)}
+                    placeholder="https://www.youtube.com/watch?v=... or Facebook Live URL"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                    Saved Replay URL (Optional)
+                  </label>
+                  <input
+                    type="url"
+                    value={replayUrl}
+                    onChange={(e) => setReplayUrl(e.target.value)}
+                    placeholder="Leave blank to reuse stream link after match"
+                    className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-amber-500"
+                  />
+                </div>
               </div>
 
               {/* Score Inputs */}

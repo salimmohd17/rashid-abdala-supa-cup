@@ -15,3 +15,4 @@ export * from "./AnimatedCard";
 export * from "./AnimatedHeading";
 export * from "./AnimatedImage";
 export * from "./AnimatedCounter";
+export * from "./StreamPlayer";

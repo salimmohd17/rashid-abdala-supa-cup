@@ -5,4 +5,5 @@ export *from "./matches"
 export *from "./news"
 export *from "./statistics"
 export *from "./gallery"
+export *from "./streams"
 

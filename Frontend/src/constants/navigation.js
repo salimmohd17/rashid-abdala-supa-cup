@@ -10,6 +10,11 @@ export const publicNavLinks = [
     path: "/matches",
   },
   {
+    id:7,
+    name: "Live",
+    path: "/live",
+  },
+  {
     id:3,
     name: "News",
     path: "/news",

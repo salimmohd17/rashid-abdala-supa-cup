@@ -6,3 +6,4 @@ export * from "./BackToTop";
 export * from "./MobileButton";
 export * from "./ProgressBar";
 export * from "./MobileMenu";
+export * from "./ScrollToTop";

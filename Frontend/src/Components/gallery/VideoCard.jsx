@@ -5,7 +5,11 @@ import {
   FaTimes,
   FaCalendarAlt,
   FaClock,
+  FaFacebook,
+  FaYoutube,
 } from "react-icons/fa";
+
+import { parseStreamUrl } from "../../utils/streamUrl";
 
 export const VideoCard = ({
   video,
@@ -13,6 +17,11 @@ export const VideoCard = ({
   onPlay,
   onClose,
 }) => {
+  const parsed = parseStreamUrl(video.url || video.video, { autoplay: true });
+  const poster = video.thumbnail || parsed.thumbnail || "/images/heroes/gallery.jpg";
+  const isFacebook = parsed.platform === "facebook" || video.platform === "facebook";
+  const isYouTube = parsed.platform === "youtube" || video.platform === "youtube";
+
   return (
     <motion.article
       variants={{
@@ -47,8 +56,11 @@ export const VideoCard = ({
               className="group absolute inset-0 cursor-pointer"
             >
               <img
-                src={video.thumbnail}
+                src={poster}
                 alt={video.title}
+                onError={(e) => {
+                  e.currentTarget.src = "/images/heroes/gallery.jpg";
+                }}
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
               />
 
@@ -73,6 +85,17 @@ export const VideoCard = ({
                   {video.category}
                 </span>
               )}
+
+              {(isYouTube || isFacebook) && (
+                <span
+                  className={`absolute right-4 top-4 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-white ${
+                    isFacebook ? "bg-blue-600" : "bg-red-600"
+                  }`}
+                >
+                  {isFacebook ? <FaFacebook /> : <FaYoutube />}
+                  {isFacebook ? "Facebook" : "YouTube"}
+                </span>
+              )}
             </motion.div>
           ) : (
             <motion.div
@@ -91,10 +114,10 @@ export const VideoCard = ({
               </button>
 
               <iframe
-                className="h-full w-full"
-                src={`${video.url}?autoplay=1`}
+                className="h-full w-full border-0"
+                src={parsed.embedUrl}
                 title={video.title}
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                 allowFullScreen
               />
             </motion.div>

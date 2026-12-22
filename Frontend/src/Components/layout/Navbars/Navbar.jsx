@@ -5,7 +5,6 @@ import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
 import { ProgressBar } from "./ProgressBar";
 import { BackToTop } from "./BackToTop";
-import { LoginButton } from "./LoginButton";
 
 export const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -51,8 +50,6 @@ export const Navbar = () => {
               className="flex items-center gap-8"
               isScrolled={isScrolled}
             />
-
-            <LoginButton isScrolled={isScrolled} />
           </div>
 
           {/* Mobile */}

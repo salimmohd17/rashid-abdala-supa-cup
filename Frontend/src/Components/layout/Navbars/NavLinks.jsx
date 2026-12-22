@@ -1,11 +1,15 @@
 import { NavLink } from "react-router-dom";
 import { publicNavLinks } from "../../../constants";
+import { useTournament } from "../../../context/TournamentContext";
 
 export const NavLinks = ({
   className = "",
   onLinkClick,
   isScrolled,
 }) => {
+  const { streams = [] } = useTournament();
+  const hasLiveNow = streams.some((s) => s.status === "Live");
+
   return (
     <nav className={className}>
       {publicNavLinks.map((link) => (
@@ -24,7 +28,10 @@ export const NavLinks = ({
                   : "text-white hover:text-amber-300"
               }`}
             >
-              <span className="text-[15px] font-semibold tracking-wide">
+              <span className="flex items-center gap-1.5 text-[15px] font-semibold tracking-wide">
+                {link.path === "/live" && hasLiveNow && (
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
+                )}
                 {link.name}
               </span>
 

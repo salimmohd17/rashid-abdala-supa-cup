@@ -3,7 +3,6 @@ import { HiBars3, HiXMark } from "react-icons/hi2";
 
 import { Logo } from "./Logo";
 import { NavLinks } from "./NavLinks";
-import { LoginButton } from "./LoginButton";
 
 export const MobileMenu = ({
   isMenuOpen,
@@ -75,14 +74,6 @@ export const MobileMenu = ({
           className="flex flex-1 flex-col gap-6 p-8"
           onLinkClick={handleMenuToggle}
         />
-
-        {/* Footer */}
-
-        <div className="border-t p-6">
-
-          <LoginButton />
-
-        </div>
 
       </aside>
     </div>
