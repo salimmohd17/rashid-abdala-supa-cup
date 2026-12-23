@@ -39,7 +39,7 @@ export const Navbar = () => {
             : "bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
 
           <Logo isScrolled={isScrolled} />
 
@@ -57,6 +57,7 @@ export const Navbar = () => {
           <MobileMenu
             isMenuOpen={isMenuOpen}
             handleMenuToggle={handleMenuToggle}
+            isScrolled={isScrolled}
           />
         </div>
       </nav>

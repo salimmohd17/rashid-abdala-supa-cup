@@ -1,4 +1,4 @@
-import React from "react";
+import { useState } from "react";
 import { Navigate, Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
   FaChartPie,
@@ -11,13 +11,15 @@ import {
   FaExternalLinkAlt,
   FaTrophy,
   FaUndo,
-  FaMedal,
-  FaBroadcastTower
+  FaBroadcastTower,
+  FaBars,
+  FaTimes
 } from "react-icons/fa";
 import { useTournament } from "../../context/TournamentContext";
 
 const AdminLayout = () => {
   const { isAuthenticated, logout, resetAllData, streams = [] } = useTournament();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const liveCount = streams.filter((s) => s.status === "Live").length;
   const navigate = useNavigate();
   const location = useLocation();
@@ -56,18 +58,40 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex font-sans">
+      {/* Mobile Sidebar Backdrop */}
+      {isSidebarOpen && (
+        <div
+          onClick={() => setIsSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0">
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0 transition-transform duration-300 lg:static lg:translate-x-0 ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
         <div>
           {/* Logo Brand */}
-          <div className="p-6 border-b border-slate-800 flex items-center gap-3">
-            <div className="h-10 w-10 bg-amber-500 rounded-xl flex items-center justify-center text-slate-950 text-xl font-bold">
-              <FaTrophy />
+          <div className="p-6 border-b border-slate-800 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 bg-amber-500 rounded-xl flex items-center justify-center text-slate-950 text-xl font-bold">
+                <FaTrophy />
+              </div>
+              <div>
+                <h1 className="font-black text-white text-base leading-none">Supacup</h1>
+                <span className="text-xs text-amber-500 font-semibold tracking-wider uppercase">Admin Portal</span>
+              </div>
             </div>
-            <div>
-              <h1 className="font-black text-white text-base leading-none">Supacup</h1>
-              <span className="text-xs text-amber-500 font-semibold tracking-wider uppercase">Admin Portal</span>
-            </div>
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(false)}
+              aria-label="Close admin menu"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+            >
+              <FaTimes />
+            </button>
           </div>
 
           {/* Navigation Links */}
@@ -81,6 +105,7 @@ const AdminLayout = () => {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  onClick={() => setIsSidebarOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
                     isActive
                       ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/10"
@@ -133,9 +158,17 @@ const AdminLayout = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-16 bg-slate-900/60 backdrop-blur-md border-b border-slate-800 px-8 flex items-center justify-between sticky top-0 z-30">
-          <div>
-            <h2 className="text-lg font-bold text-white">{getPageTitle()}</h2>
+        <header className="h-16 bg-slate-900/60 backdrop-blur-md border-b border-slate-800 px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-30">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open admin menu"
+              className="rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden"
+            >
+              <FaBars />
+            </button>
+            <h2 className="truncate text-base sm:text-lg font-bold text-white">{getPageTitle()}</h2>
           </div>
 
           <div className="flex items-center gap-4">
@@ -152,7 +185,7 @@ const AdminLayout = () => {
         </header>
 
         {/* Dynamic Outlet */}
-        <main className="flex-1 p-8 overflow-y-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
           <Outlet />
         </main>
       </div>

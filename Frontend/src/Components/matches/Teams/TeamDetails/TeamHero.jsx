@@ -96,8 +96,9 @@ export const TeamHero = ({ team }) => {
           <h1
             className="
               mt-4
-              text-4xl
+              text-3xl
               font-black
+              sm:text-4xl
               md:text-5xl
             "
           >

@@ -67,7 +67,7 @@ const contactInfo = [
             Tournament Office
           </span>
 
-          <h2 className="mt-6 text-4xl font-bold text-slate-900">
+          <h2 className="mt-6 text-3xl font-bold text-slate-900 sm:text-4xl">
             Let's Talk Football
           </h2>
 

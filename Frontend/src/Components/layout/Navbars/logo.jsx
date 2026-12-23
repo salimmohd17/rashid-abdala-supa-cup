@@ -5,19 +5,19 @@ export const Logo = ({ isScrolled }) => {
   return (
     <Link
       to="/"
-      className="group flex items-center gap-3 transition-transform duration-300 hover:scale-105"
+      className="group flex min-w-0 items-center gap-2 transition-transform duration-300 hover:scale-105 sm:gap-3"
     >
       {/* Logo Image */}
       <img
         src={logos}
         alt="Rashid Abdallah Super Cup"
-        className="h-16 w-auto transition-transform duration-500 group-hover:rotate-2"
+        className="h-12 w-auto shrink-0 transition-transform duration-500 group-hover:rotate-2 sm:h-16"
       />
 
       {/* Tournament Name */}
-      <div className="leading-tight">
+      <div className="min-w-0 leading-tight">
         <h1
-          className={`text-xl font-extrabold tracking-wide transition-colors duration-300 lg:text-2xl ${
+          className={`truncate text-base font-extrabold tracking-wide transition-colors duration-300 sm:text-xl lg:text-2xl ${
             isScrolled ? "text-slate-900" : "text-white"
           }`}
         >
@@ -25,7 +25,7 @@ export const Logo = ({ isScrolled }) => {
         </h1>
 
         <p
-          className={`hidden text-sm font-semibold uppercase tracking-widest transition-colors duration-300 sm:block ${
+          className={`hidden text-xs font-semibold uppercase tracking-widest transition-colors duration-300 sm:block sm:text-sm ${
             isScrolled ? "text-slate-600" : "text-slate-200"
           }`}
         >

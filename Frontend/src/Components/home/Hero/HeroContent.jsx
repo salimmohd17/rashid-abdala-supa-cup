@@ -11,7 +11,7 @@ export const HeroContent = () => {
         duration: 0.8,
         ease: "easeOut",
       }}
-      className="space-y-8"
+      className="space-y-6 sm:space-y-8"
     >
 
 
@@ -26,11 +26,11 @@ export const HeroContent = () => {
           duration: 0.6,
         }}
       >
-        <h1 className="max-w-3xl text-5xl font-black leading-tight tracking-tight text-white md:text-6xl lg:text-7xl">
+        <h1 className="max-w-3xl text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
           {heroContent.title}
         </h1>
 
-        <h2 className="text-2xl font-bold text-amber-400 md:text-3xl">
+        <h2 className="text-xl font-bold text-amber-400 sm:text-2xl md:text-3xl">
           {heroContent.subtitle}
         </h2>
       </motion.div>
@@ -38,7 +38,7 @@ export const HeroContent = () => {
       {/* Description */}
 
       <motion.p
-        className="max-w-2xl text-lg leading-8 text-slate-300 md:text-xl"
+        className="max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8 md:text-xl"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{

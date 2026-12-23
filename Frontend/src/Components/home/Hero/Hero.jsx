@@ -16,8 +16,8 @@ export const Hero = () => {
 
       {/* Hero Content */}
       <div className="relative z-10">
-        <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 pb-16">
-          <div className="grid w-full items-center gap-16 lg:grid-cols-2">
+        <div className="mx-auto flex min-h-screen max-w-7xl items-center px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16">
+          <div className="grid w-full items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
             <HeroContent />
 

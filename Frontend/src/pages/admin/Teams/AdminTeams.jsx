@@ -89,7 +89,7 @@ export const AdminTeams = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => setIsTeamModalOpen(true)}
             className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-bold transition shadow-lg shadow-amber-500/10"
@@ -128,7 +128,7 @@ export const AdminTeams = () => {
                   onClick={() => setSelectedTeamId(isSelected ? null : t.id)}
                   className="cursor-pointer"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <div className="h-10 w-10 bg-slate-800 rounded-xl flex items-center justify-center text-amber-400 font-black text-sm">
                       {t.shortName}
                     </div>
@@ -170,7 +170,7 @@ export const AdminTeams = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {selectedTeamId && (
               <button
                 onClick={() => setSelectedTeamId(null)}
@@ -187,7 +187,7 @@ export const AdminTeams = () => {
                 placeholder="Search player or position..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="bg-slate-950 border border-slate-800 rounded-xl py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 w-60"
+                className="bg-slate-950 border border-slate-800 rounded-xl py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 w-full sm:w-60"
               />
             </div>
           </div>

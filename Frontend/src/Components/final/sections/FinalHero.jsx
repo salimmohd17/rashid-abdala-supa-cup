@@ -130,12 +130,14 @@ export const FinalHero = ({ team }) => {
 
           <h1
             className="
-              mt-8
+              mt-6
               max-w-4xl
-              text-5xl
+              text-3xl
               font-black
               leading-tight
               text-white
+              sm:mt-8
+              sm:text-5xl
               md:text-7xl
             "
           >

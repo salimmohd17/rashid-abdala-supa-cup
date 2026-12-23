@@ -127,7 +127,7 @@ export const AdminHonors = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800 self-start">
+      <div className="flex flex-wrap gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 self-start">
         <button
           onClick={() => setActiveTab("CHAMPIONS")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${

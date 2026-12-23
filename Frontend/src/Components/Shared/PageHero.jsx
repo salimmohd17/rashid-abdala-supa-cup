@@ -7,7 +7,7 @@ export const PageHero = ({
   backgroundImage,
   children,
   align = "center",
-  height = "min-h-[500px]",
+  height = "min-h-[380px] sm:min-h-[500px]",
   overlay = true,
 }) => {
   const alignment =
@@ -54,24 +54,24 @@ export const PageHero = ({
         transition={{
           duration: 0.6,
         }}
-        className={`relative z-10 mx-auto max-w-7xl px-6 py-32 ${
+        className={`relative z-10 mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 sm:py-32 ${
           align === "left"
             ? ""
             : "text-center"
         }`}
       >
         {badge && (
-          <span className="inline-block rounded-full bg-amber-500/20 px-5 py-2 text-sm font-semibold uppercase tracking-wider text-amber-300">
+          <span className="inline-block rounded-full bg-amber-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300 sm:px-5 sm:py-2 sm:text-sm">
             {badge}
           </span>
         )}
 
-        <h1 className="mt-6 text-4xl font-black text-white md:text-6xl">
+        <h1 className="mt-5 text-3xl font-black text-white sm:mt-6 sm:text-4xl md:text-6xl">
           {title}
         </h1>
 
         {description && (
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-300">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-slate-300 sm:mt-6 sm:text-lg sm:leading-8">
             {description}
           </p>
         )}

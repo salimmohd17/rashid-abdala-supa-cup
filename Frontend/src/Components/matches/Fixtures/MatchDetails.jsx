@@ -127,7 +127,7 @@ export const MatchDetails = () => {
                 src={fixture.teamOne?.logo}
                 alt={fixture.teamOne?.name}
               />
-              <h2 className="mt-6 text-4xl font-black">
+              <h2 className="mt-4 text-2xl font-black sm:mt-6 sm:text-4xl">
                 {fixture.teamOne?.name}
               </h2>
             </div>
@@ -135,11 +135,11 @@ export const MatchDetails = () => {
             {/* VS / Score */}
             <div className="text-center">
               {fixture.status === "Finished" || isLiveBroadcast ? (
-                <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-3xl font-black text-amber-500 shadow-2xl">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-2xl font-black text-amber-500 shadow-2xl sm:h-28 sm:w-28 sm:text-3xl">
                   {fixture.scoreOne ?? 0} - {fixture.scoreTwo ?? 0}
                 </div>
               ) : (
-                <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-3xl font-black text-amber-500 shadow-2xl">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-2xl font-black text-amber-500 shadow-2xl sm:h-28 sm:w-28 sm:text-3xl">
                   VS
                 </div>
               )}
@@ -166,7 +166,7 @@ export const MatchDetails = () => {
                 src={fixture.teamTwo?.logo}
                 alt={fixture.teamTwo?.name}
               />
-              <h2 className="mt-6 text-4xl font-black">
+              <h2 className="mt-4 text-2xl font-black sm:mt-6 sm:text-4xl">
                 {fixture.teamTwo?.name}
               </h2>
             </div>
@@ -274,27 +274,27 @@ export const MatchDetails = () => {
       {fixture.status !== "Finished" && !isLiveBroadcast && (
         <section className="py-16">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="rounded-3xl bg-gradient-to-r from-amber-500 to-orange-500 p-10 text-center text-white shadow-xl">
-              <p className="text-lg font-semibold uppercase tracking-widest">
+            <div className="rounded-3xl bg-gradient-to-r from-amber-500 to-orange-500 p-6 text-center text-white shadow-xl sm:p-10">
+              <p className="text-sm font-semibold uppercase tracking-widest sm:text-lg">
                 Match Starts In
               </p>
 
-              <div className="mt-8 grid grid-cols-4 gap-5">
-                <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
-                  <h2 className="text-5xl font-black">{timeLeft.days}</h2>
-                  <p className="mt-2 uppercase tracking-wider">Days</p>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-4 sm:gap-5">
+                <div className="rounded-2xl bg-white/15 p-4 backdrop-blur sm:p-6">
+                  <h2 className="text-3xl font-black sm:text-5xl">{timeLeft.days}</h2>
+                  <p className="mt-1 text-xs uppercase tracking-wider sm:mt-2 sm:text-sm">Days</p>
                 </div>
-                <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
-                  <h2 className="text-5xl font-black">{timeLeft.hours}</h2>
-                  <p className="mt-2 uppercase tracking-wider">Hours</p>
+                <div className="rounded-2xl bg-white/15 p-4 backdrop-blur sm:p-6">
+                  <h2 className="text-3xl font-black sm:text-5xl">{timeLeft.hours}</h2>
+                  <p className="mt-1 text-xs uppercase tracking-wider sm:mt-2 sm:text-sm">Hours</p>
                 </div>
-                <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
-                  <h2 className="text-5xl font-black">{timeLeft.minutes}</h2>
-                  <p className="mt-2 uppercase tracking-wider">Minutes</p>
+                <div className="rounded-2xl bg-white/15 p-4 backdrop-blur sm:p-6">
+                  <h2 className="text-3xl font-black sm:text-5xl">{timeLeft.minutes}</h2>
+                  <p className="mt-1 text-xs uppercase tracking-wider sm:mt-2 sm:text-sm">Minutes</p>
                 </div>
-                <div className="rounded-2xl bg-white/15 p-6 backdrop-blur">
-                  <h2 className="text-5xl font-black">{timeLeft.seconds}</h2>
-                  <p className="mt-2 uppercase tracking-wider">Seconds</p>
+                <div className="rounded-2xl bg-white/15 p-4 backdrop-blur sm:p-6">
+                  <h2 className="text-3xl font-black sm:text-5xl">{timeLeft.seconds}</h2>
+                  <p className="mt-1 text-xs uppercase tracking-wider sm:mt-2 sm:text-sm">Seconds</p>
                 </div>
               </div>
             </div>

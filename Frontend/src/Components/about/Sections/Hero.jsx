@@ -65,10 +65,11 @@ export const Hero = () => {
               <h1
                 className="
                   mt-8
-                  text-5xl
+                  text-3xl
                   font-black
                   leading-tight
                   tracking-tight
+                  sm:text-5xl
                   md:text-7xl
                 "
               >

@@ -73,7 +73,7 @@ export const Login = () => {
           className="bg-slate-900/90 backdrop-blur-xl border border-slate-800 py-8 px-6 shadow-2xl rounded-3xl sm:px-10"
         >
           {/* Demo Hint Banner */}
-          <div className="mb-6 bg-slate-800/80 border border-amber-500/30 rounded-2xl p-4 flex items-start justify-between gap-3">
+          <div className="mb-6 bg-slate-800/80 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-start justify-between gap-3">
             <div className="flex items-start gap-3">
               <FaInfoCircle className="text-amber-400 text-lg mt-0.5 shrink-0" />
               <div className="text-xs text-slate-300">

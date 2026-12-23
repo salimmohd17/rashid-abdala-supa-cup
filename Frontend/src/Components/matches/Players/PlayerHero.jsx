@@ -110,9 +110,10 @@ export const PlayerHero = ({ player }) => {
             <h1
               className="
                 mt-4
-                text-5xl
+                text-3xl
                 font-black
                 text-slate-900
+                sm:text-5xl
               "
             >
               {player.name}

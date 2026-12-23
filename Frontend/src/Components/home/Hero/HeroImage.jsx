@@ -41,7 +41,7 @@ export const HeroImage = () => {
         <img
           src={heroImage}
           alt="Rashid Abdallah Super Cup"
-          className="w-full max-w-md transition-transform duration-700 group-hover:scale-105 lg:max-w-lg"
+          className="w-full max-w-[300px] transition-transform duration-700 group-hover:scale-105 sm:max-w-md lg:max-w-lg"
         />
       </motion.div>
     </motion.div>

@@ -30,8 +30,9 @@ export const FinalScoreCard = ({ team }) => {
           border
           border-slate-200
           bg-white
-          p-10
+          p-5
           shadow-2xl
+          sm:p-10
         "
       >
 

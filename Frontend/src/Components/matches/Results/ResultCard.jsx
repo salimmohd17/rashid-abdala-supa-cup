@@ -146,15 +146,18 @@ export const ResultCard = ({ result }) => {
             <div className="
               mx-auto
               flex
-              h-20
-              w-20
+              h-14
+              w-14
               items-center
               justify-center
               rounded-full
               bg-amber-100
-              text-3xl
+              text-xl
               font-black
               text-amber-600
+              sm:h-20
+              sm:w-20
+              sm:text-3xl
             ">
 
               {result.scoreOne}
