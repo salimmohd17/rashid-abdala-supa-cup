@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  FaChevronLeft,
-  FaChevronRight,
-} from "react-icons/fa6";
 import { heroSlides } from "../../../constants";
 
 export const HeroSlider = () => {
@@ -82,22 +78,6 @@ export const HeroSlider = () => {
 
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/60 to-transparent" />
-
-      {/* Previous Button */}
-      <button
-        onClick={previousSlide}
-        className="absolute left-6 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/10 p-4 text-white backdrop-blur transition hover:bg-amber-500"
-      >
-        <FaChevronLeft />
-      </button>
-
-      {/* Next Button */}
-      <button
-        onClick={nextSlide}
-        className="absolute right-6 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/10 p-4 text-white backdrop-blur transition hover:bg-amber-500"
-      >
-        <FaChevronRight />
-      </button>
 
       {/* Navigation Dots */}
       <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-3">
