@@ -4,7 +4,7 @@ import { bestGoalkeepers as staticBestGoalkeepers } from "../../../data/honor";
 import { useTournament } from "../../../context/TournamentContext";
 
 import { HonorCard } from "../cards/HonorCard";
-import { ProfileModal } from "../ProfileModal";
+import { ProfileModal } from "../profileModal/ProfileModal";
 import { SectionHeader } from "../SectionHeader";
 
 import {

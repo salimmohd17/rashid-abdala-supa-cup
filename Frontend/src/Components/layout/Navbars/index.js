@@ -1,5 +1,5 @@
 export * from "./Navbar";
-export * from "./Logo";
+export * from "./logo";
 export * from "./NavLinks";
 export * from "./LoginButton";
 export * from "./BackToTop";

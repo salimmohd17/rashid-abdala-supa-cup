@@ -4,7 +4,7 @@ import {
 } from "../../Shared";
 
 import { tournamentStats } from "../../../data/about";
-import { StatCard } from "../cards/StatCard";
+import { StatCard } from "../Cards/StatCard";
 
 export const TournamentStats = () => {
   return (

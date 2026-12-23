@@ -7,7 +7,7 @@ import {
   GalleryPreview,
   CallToAction,
 } from "../../../Components/home";
-import { Partners } from "../../../Components/about/sections/Partners";
+import { Partners } from "../../../Components/about/Sections/Partners";
 
 import { AnimatedSection } from "../../../Components/Shared";
 

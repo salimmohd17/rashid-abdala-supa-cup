@@ -1,11 +1,11 @@
-import { AboutStory } from "./sections/AboutStory";
-import { CallToAction } from "./sections/CallToAction";
-import { Hero } from "./sections/Hero";
-import { Legacy } from "./sections/Legacy";
-import { MissionVision } from "./sections/MissionVision";
-import { Organizers } from "./sections/Organizers";
-import { Partners } from "./sections/Partners";
-import { TournamentStats } from "./sections/TournamentStats";
+import { AboutStory } from "./Sections/AboutStory";
+import { CallToAction } from "./Sections/CallToAction";
+import { Hero } from "./Sections/Hero";
+import { Legacy } from "./Sections/Legacy";
+import { MissionVision } from "./Sections/MissionVision";
+import { Organizers } from "./Sections/Organizers";
+import { Partners } from "./Sections/Partners";
+import { TournamentStats } from "./Sections/TournamentStats";
 
  export const About = () => {
   return (

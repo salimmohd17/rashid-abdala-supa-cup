@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 
-import { Logo } from "./Logo";
+import { Logo } from "./logo";
 import { NavLinks } from "./NavLinks";
 
 export const MobileMenu = ({

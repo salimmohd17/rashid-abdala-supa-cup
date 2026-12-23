@@ -5,10 +5,10 @@ import {
   SectionHeader,
 } from "../../Shared";
 
-import { ProfileModal } from "../modals/ProfileModal";
+import { ProfileModal } from "../Modals/ProfileModal";
 
 import { organizers } from "../../../data/about";
-import { OrganizerCard } from "../cards/OrganizerCard";
+import { OrganizerCard } from "../Cards/OrganizerCard";
 
 export const Organizers = () => {
   const [selectedOrganizer, setSelectedOrganizer] = useState(null);
