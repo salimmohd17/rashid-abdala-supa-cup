@@ -8,7 +8,7 @@ import {
 } from "../../Shared";
 
 import { legacy } from "../../../data/about";
-import { LegacyCard } from "../cards/LegacyCard";
+import { LegacyCard } from "../Cards/LegacyCard";
 
 export const Legacy = () => {
   return (

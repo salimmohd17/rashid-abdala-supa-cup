@@ -4,7 +4,7 @@ import {
 } from "../../Shared";
 
 import { partners } from "../../../data/about";
-import { PartnerCard } from "../cards/PartnerCard";
+import { PartnerCard } from "../Cards/PartnerCard";
 
 export const Partners = () => {
   return (

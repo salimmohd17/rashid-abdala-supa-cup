@@ -6,8 +6,8 @@ import {
   SectionHeader,
 } from "../../Shared";
 
-import { SponsorsModal } from "../modals/SponsorsModal";
-import { TeamRegistrationModal } from "../modals/TeamRegistrationModal";
+import { SponsorsModal } from "../Modals/SponsorsModal";
+import { TeamRegistrationModal } from "../Modals/TeamRegistrationModal";
 
 export const CallToAction = () => {
   const [isRegistrationOpen, setRegistrationOpen] = useState(false);

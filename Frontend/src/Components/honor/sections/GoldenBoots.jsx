@@ -9,7 +9,7 @@ import {
 } from "../../Shared";
 
 import { HonorCard } from "../cards/HonorCard";
-import { ProfileModal } from "../ProfileModal";
+import { ProfileModal } from "../profileModal/ProfileModal";
 import { SectionHeader } from "../SectionHeader";
 
 export const GoldenBoots = () => {

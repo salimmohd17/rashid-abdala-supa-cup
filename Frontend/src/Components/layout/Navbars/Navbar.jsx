@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { Logo } from "./Logo";
+import { Logo } from "./logo";
 import { NavLinks } from "./NavLinks";
 import { MobileMenu } from "./MobileMenu";
 import { ProgressBar } from "./ProgressBar";

@@ -9,4 +9,4 @@ export {
   ChampionProfile,
   FairPlayProfile,
   TeamOfTournamentProfile,
-} from "./profiles";
+} from "./Profiles";
