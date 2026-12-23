@@ -181,7 +181,7 @@ export const ContactForm = () => {
             type="text"
             value={formData.name}
             onChange={handleChange}
-            placeholder="John Doe"
+            placeholder="george ojwaya"
             className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-100"
           />
         </div>

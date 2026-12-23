@@ -17,7 +17,7 @@ const contactInfo = [
       <>
         Rashid Abdalla Foundation
         <br />
-        Ukunda, Kwale County
+        Kombani, Kwale County
         <br />
         Kenya
       </>
@@ -27,7 +27,7 @@ const contactInfo = [
     id: 2,
     icon: <FaPhoneAlt />,
     title: "Phone",
-    value: "+254 707 776 468",
+    value: "+254 726 038 570",
   },
   {
     id: 3,
