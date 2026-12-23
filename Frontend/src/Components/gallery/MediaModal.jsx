@@ -7,6 +7,8 @@ import {
   HiXMark,
 } from "react-icons/hi2";
 
+import { parseStreamUrl } from "../../utils/streamUrl";
+
 export const MediaModal = ({
   isOpen,
   media,
@@ -209,13 +211,17 @@ export const MediaModal = ({
 
               {isVideo && (
 
-                <div className="aspect-video">
+                <div className="aspect-video bg-black">
 
                   <iframe
-                    className="h-full w-full"
-                    src={`${media.data.url}?autoplay=1`}
+                    className="h-full w-full border-0"
+                    src={
+                      parseStreamUrl(media.data.url || media.data.video, {
+                        autoplay: true,
+                      }).embedUrl
+                    }
                     title={media.data.title}
-                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
                     allowFullScreen
                   />
 

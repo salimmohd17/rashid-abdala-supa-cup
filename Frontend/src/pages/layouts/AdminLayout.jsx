@@ -11,12 +11,14 @@ import {
   FaExternalLinkAlt,
   FaTrophy,
   FaUndo,
-  FaMedal
+  FaMedal,
+  FaBroadcastTower
 } from "react-icons/fa";
 import { useTournament } from "../../context/TournamentContext";
 
 const AdminLayout = () => {
-  const { isAuthenticated, logout, resetAllData } = useTournament();
+  const { isAuthenticated, logout, resetAllData, streams = [] } = useTournament();
+  const liveCount = streams.filter((s) => s.status === "Live").length;
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -31,6 +33,7 @@ const AdminLayout = () => {
 
   const navItems = [
     { label: "Dashboard Overview", path: "/admin", icon: <FaChartPie />, exact: true },
+    { label: "Live & Replays", path: "/admin/live", icon: <FaBroadcastTower />, badge: liveCount > 0 ? liveCount : null },
     { label: "Matches & Results", path: "/admin/matches", icon: <FaFutbol /> },
     { label: "Teams & Roster", path: "/admin/teams", icon: <FaUsers /> },
     { label: "Live Standings", path: "/admin/standings", icon: <FaTable /> },
@@ -41,6 +44,7 @@ const AdminLayout = () => {
 
   const getPageTitle = () => {
     if (location.pathname === "/admin") return "Dashboard Overview";
+    if (location.pathname.startsWith("/admin/live")) return "Live Broadcasts & Replays";
     if (location.pathname.startsWith("/admin/matches")) return "Match & Score Manager";
     if (location.pathname.startsWith("/admin/teams")) return "Teams & Player Roster";
     if (location.pathname.startsWith("/admin/standings")) return "Group Standings Preview";
@@ -84,7 +88,13 @@ const AdminLayout = () => {
                   }`}
                 >
                   <span className="text-lg">{item.icon}</span>
-                  {item.label}
+                  <span className="flex-1">{item.label}</span>
+                  {item.badge && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+                      {item.badge}
+                    </span>
+                  )}
                 </NavLink>
               );
             })}

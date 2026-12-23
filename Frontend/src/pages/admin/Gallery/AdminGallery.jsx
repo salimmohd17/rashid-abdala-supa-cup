@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FaImage, FaVideo, FaPlus, FaTrash, FaTimes } from "react-icons/fa";
 import { useTournament } from "../../../context/TournamentContext";
+import { parseStreamUrl } from "../../../utils/streamUrl";
 
 export const AdminGallery = () => {
   const { galleryList, videosList, addGalleryItem, deleteGalleryItem, addVideoItem, deleteVideoItem } = useTournament();
@@ -11,7 +12,7 @@ export const AdminGallery = () => {
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Matches");
   const [imageUrl, setImageUrl] = useState("/images/logo/placeholder-logo.jpg");
-  const [videoUrl, setVideoUrl] = useState("https://www.youtube.com/watch?v=example");
+  const [videoUrl, setVideoUrl] = useState("");
   const [duration, setDuration] = useState("4:30");
 
   const handleAddMedia = (e) => {
@@ -25,11 +26,13 @@ export const AdminGallery = () => {
         image: imageUrl || "/images/logo/placeholder-logo.jpg"
       });
     } else {
+      const parsed = parseStreamUrl(videoUrl);
       addVideoItem({
         title,
         category,
-        thumbnail: "/images/logo/placeholder-logo.jpg",
-        video: videoUrl,
+        thumbnail: parsed.thumbnail || "/images/logo/placeholder-logo.jpg",
+        url: videoUrl.trim(),
+        platform: parsed.platform === "facebook" ? "facebook" : "youtube",
         duration: duration || "5:00"
       });
     }
@@ -206,10 +209,10 @@ export const AdminGallery = () => {
               ) : (
                 <>
                   <div>
-                    <label className="block text-slate-300 font-semibold mb-1">Video YouTube URL</label>
+                    <label className="block text-slate-300 font-semibold mb-1">YouTube or Facebook Video URL</label>
                     <input
                       type="text"
-                      placeholder="https://www.youtube.com/watch?v=..."
+                      placeholder="https://www.youtube.com/watch?v=... or Facebook video URL"
                       value={videoUrl}
                       onChange={(e) => setVideoUrl(e.target.value)}
                       className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white"

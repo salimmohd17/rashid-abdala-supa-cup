@@ -52,7 +52,7 @@ export const MatchesTabs = () => {
   const tabletMenuTabs = matchesTabs.slice(4);
 
   return (
-    <nav className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm">
+    <nav className="sticky top-20 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-sm">
 
       <div
         ref={menuRef}

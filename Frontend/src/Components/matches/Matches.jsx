@@ -15,15 +15,9 @@ export const Matches = () => {
 
       </AnimatedSection>
 
-      <AnimatedSection delay={0.1}>
+      <div id="matches-content" className="scroll-mt-20" />
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-          <MatchesTabs />
-
-        </div>
-
-      </AnimatedSection>
+      <MatchesTabs />
 
       <AnimatedSection delay={0.2}>
 

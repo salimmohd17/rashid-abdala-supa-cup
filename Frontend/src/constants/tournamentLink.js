@@ -29,4 +29,9 @@ export const tournamentLinks = [
     name: "Statistics",
     path: "/matches/statistics",
   },
+  {
+    id: 7,
+    name: "Live & Replays",
+    path: "/live",
+  },
 ];

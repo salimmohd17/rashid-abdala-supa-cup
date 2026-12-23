@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
+import { ScrollToTop } from "../Components/layout/Navbars";
 import PublicLayout from "../pages/layouts/PublicLayout";
 import AdminLayout from "../pages/layouts/AdminLayout";
 
@@ -14,6 +15,7 @@ import AdminStandings from "../pages/admin/Standings/AdminStandings";
 import AdminHonors from "../pages/admin/Honors/AdminHonors";
 import AdminNews from "../pages/admin/News/AdminNews";
 import AdminGallery from "../pages/admin/Gallery/AdminGallery";
+import AdminLive from "../pages/admin/Live/AdminLive";
 
 // Matches Components
 import {
@@ -36,6 +38,7 @@ import News from "../pages/public/News/News";
 import { NewsDetails } from "../Components/news/NewsDetails";
 
 import Gallery from "../pages/public/Gallery/Gallery";
+import Live from "../pages/public/Live/Live";
 
 import {
   Honors,
@@ -51,7 +54,9 @@ import Contact from "../pages/public/Contact/Contact";
 
 const AppRoutes = () => {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       {/* Auth Page */}
       <Route path="login" element={<Login />} />
 
@@ -64,6 +69,7 @@ const AppRoutes = () => {
         <Route path="honors" element={<AdminHonors />} />
         <Route path="news" element={<AdminNews />} />
         <Route path="gallery" element={<AdminGallery />} />
+        <Route path="live" element={<AdminLive />} />
       </Route>
 
       {/* Public Pages Layout */}
@@ -91,6 +97,9 @@ const AppRoutes = () => {
           <Route path=":slug" element={<NewsDetails />} />
         </Route>
 
+        {/* ================= LIVE & REPLAYS ================= */}
+        <Route path="live" element={<Live />} />
+
         {/* ================= GALLERY ================= */}
         <Route path="gallery" element={<Gallery />} />
 
@@ -108,7 +117,8 @@ const AppRoutes = () => {
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 };
 

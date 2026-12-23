@@ -4,10 +4,12 @@ import {
   FaClock,
   FaMapMarkerAlt,
   FaArrowRight,
+  FaPlay,
 } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 
 import { TeamLogo } from "../../Shared";
+import { useTournament } from "../../../context/TournamentContext";
 
 const statusStyles = {
   Upcoming: "bg-green-100 text-green-700",
@@ -17,8 +19,23 @@ const statusStyles = {
 };
 
 export const FixtureCard = ({ fixture }) => {
+  const { streams = [] } = useTournament();
+  const linkedStream = streams.find(
+    (s) => s.matchId !== null && String(s.matchId) === String(fixture.id)
+  );
+  const isLive =
+    fixture.status === "Live" || linkedStream?.status === "Live";
+  const hasReplay =
+    !isLive &&
+    Boolean(
+      fixture.replayUrl ||
+        (linkedStream?.status === "Recorded" &&
+          (linkedStream?.replayUrl || linkedStream?.streamUrl))
+    );
+
+  const effectiveStatus = isLive ? "Live" : fixture.status;
   const statusClass =
-    statusStyles[fixture.status] ||
+    statusStyles[effectiveStatus] ||
     "bg-slate-100 text-slate-600";
 
   return (
@@ -42,9 +59,12 @@ export const FixtureCard = ({ fixture }) => {
         </span>
 
         <span
-          className={`rounded-full px-3 py-1 text-xs font-semibold ${statusClass}`}
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${statusClass}`}
         >
-          {fixture.status}
+          {isLive && (
+            <span className="h-2 w-2 rounded-full bg-red-600" />
+          )}
+          {effectiveStatus}
         </span>
       </div>
 
@@ -111,11 +131,28 @@ export const FixtureCard = ({ fixture }) => {
         >
           <NavLink
             to={`/matches/${fixture.id}`}
-            className="group flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-semibold text-white transition-all duration-300 hover:bg-amber-600"
+            className={`group flex w-full items-center justify-center gap-2 rounded-xl py-3 font-semibold text-white transition-all duration-300 ${
+              isLive
+                ? "bg-red-600 hover:bg-red-700"
+                : "bg-amber-500 hover:bg-amber-600"
+            }`}
           >
-            Match Details
-
-            <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+            {isLive ? (
+              <>
+                <FaPlay className="text-xs" />
+                Watch Live
+              </>
+            ) : hasReplay ? (
+              <>
+                <FaPlay className="text-xs" />
+                Watch Replay
+              </>
+            ) : (
+              <>
+                Match Details
+                <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              </>
+            )}
           </NavLink>
         </motion.div>
       </div>

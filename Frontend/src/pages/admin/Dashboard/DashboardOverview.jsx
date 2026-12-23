@@ -1,10 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaUsers, FaFutbol, FaCalendarAlt, FaTrophy, FaArrowRight, FaEdit } from "react-icons/fa";
+import { FaUsers, FaFutbol, FaCalendarAlt, FaTrophy, FaArrowRight, FaEdit, FaBroadcastTower } from "react-icons/fa";
 import { useTournament } from "../../../context/TournamentContext";
 
 export const DashboardOverview = () => {
-  const { matches, teams, playersList } = useTournament();
+  const { matches, teams, playersList, streams = [] } = useTournament();
+  const liveBroadcastsCount = streams.filter((s) => s.status === "Live").length;
 
   const finishedMatches = matches.filter((m) => m.status === "Finished");
   const upcomingMatches = matches.filter((m) => m.status === "Upcoming" || m.status === "Scheduled");
@@ -124,6 +125,21 @@ export const DashboardOverview = () => {
             </p>
 
             <div className="space-y-3">
+              <Link
+                to="/admin/live"
+                className="w-full flex items-center justify-between p-3.5 bg-slate-800 hover:bg-slate-750 text-white rounded-xl text-sm font-semibold transition border border-slate-700"
+              >
+                <span className="flex items-center gap-2.5">
+                  <FaBroadcastTower className="text-red-400" /> Live & Replays
+                  {liveBroadcastsCount > 0 && (
+                    <span className="rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                      {liveBroadcastsCount} LIVE
+                    </span>
+                  )}
+                </span>
+                <FaArrowRight className="text-xs text-slate-400" />
+              </Link>
+
               <Link
                 to="/admin/matches"
                 className="w-full flex items-center justify-between p-3.5 bg-slate-800 hover:bg-slate-750 text-white rounded-xl text-sm font-semibold transition border border-slate-700"

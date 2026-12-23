@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, NavLink, useParams } from "react-router-dom";
 import {
   FaArrowLeft,
+  FaBroadcastTower,
   FaCalendarAlt,
   FaClock,
   FaMapMarkerAlt,
@@ -11,11 +12,11 @@ import { motion } from "framer-motion";
 
 import { fixtures as staticFixtures } from "../../../data";
 import { useTournament } from "../../../context/TournamentContext";
-import { TeamLogo } from "../../Shared";
+import { StreamPlayer, TeamLogo } from "../../Shared";
 
 export const MatchDetails = () => {
   const { id } = useParams();
-  const { matches: contextMatches } = useTournament();
+  const { matches: contextMatches, streams = [] } = useTournament();
 
   const allMatches = contextMatches || staticFixtures;
 
@@ -28,6 +29,28 @@ export const MatchDetails = () => {
   }
 
   const fixture = allMatches[currentIndex];
+  const linkedStream = streams.find(
+    (s) => s.matchId !== null && String(s.matchId) === String(fixture.id)
+  );
+  const broadcastUrl =
+    fixture.status === "Finished"
+      ? fixture.replayUrl ||
+        linkedStream?.replayUrl ||
+        fixture.streamUrl ||
+        linkedStream?.streamUrl ||
+        ""
+      : fixture.streamUrl ||
+        linkedStream?.streamUrl ||
+        fixture.replayUrl ||
+        linkedStream?.replayUrl ||
+        "";
+  const isLiveBroadcast =
+    fixture.status === "Live" || linkedStream?.status === "Live";
+  const streamStatus = isLiveBroadcast
+    ? "Live"
+    : fixture.status === "Finished" || linkedStream?.status === "Recorded"
+    ? "Recorded"
+    : "Scheduled";
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -111,9 +134,9 @@ export const MatchDetails = () => {
 
             {/* VS / Score */}
             <div className="text-center">
-              {fixture.status === "Finished" ? (
+              {fixture.status === "Finished" || isLiveBroadcast ? (
                 <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-3xl font-black text-amber-500 shadow-2xl">
-                  {fixture.scoreOne} - {fixture.scoreTwo}
+                  {fixture.scoreOne ?? 0} - {fixture.scoreTwo ?? 0}
                 </div>
               ) : (
                 <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full border-4 border-amber-400 bg-white text-3xl font-black text-amber-500 shadow-2xl">
@@ -121,8 +144,19 @@ export const MatchDetails = () => {
                 </div>
               )}
 
-              <span className="mt-8 inline-block rounded-full bg-green-500 px-6 py-2 font-bold">
-                {fixture.status || "Upcoming"}
+              <span
+                className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-2 font-bold ${
+                  isLiveBroadcast
+                    ? "bg-red-600 text-white"
+                    : fixture.status === "Finished"
+                    ? "bg-blue-600 text-white"
+                    : "bg-green-500 text-white"
+                }`}
+              >
+                {isLiveBroadcast && (
+                  <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-white" />
+                )}
+                {isLiveBroadcast ? "Live Now" : fixture.status || "Upcoming"}
               </span>
             </div>
 
@@ -178,15 +212,66 @@ export const MatchDetails = () => {
               <FaTrophy className="text-2xl text-amber-500" />
               <div>
                 <p className="text-sm text-slate-500">Competition</p>
-                <h3 className="font-bold">Rashid Abdalla Super Cup</h3>
+                <h3 className="font-bold">Rashid Abdallah Supacup</h3>
               </div>
             </div>
           </motion.div>
         </div>
       </section>
 
+      {/* Live Stream / Replay Section */}
+      {broadcastUrl && (
+        <section className="pt-16">
+          <div className="mx-auto max-w-5xl px-6">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl text-white ${
+                    isLiveBroadcast ? "bg-red-600" : "bg-slate-900 text-amber-400"
+                  }`}
+                >
+                  <FaBroadcastTower />
+                </span>
+                <div>
+                  <h2 className="text-2xl font-black text-slate-900">
+                    {isLiveBroadcast ? "Watch Live Broadcast" : "Full Match Replay"}
+                  </h2>
+                  <p className="text-sm text-slate-500">
+                    {isLiveBroadcast
+                      ? "Live coverage from Rashid Abdallah Supacup"
+                      : "Watch this saved match broadcast anytime"}
+                  </p>
+                </div>
+              </div>
+
+              {linkedStream && (
+                <NavLink
+                  to={`/live?watch=${linkedStream.id}`}
+                  className="rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-amber-400 transition hover:bg-slate-800"
+                >
+                  Open in Live Hub
+                </NavLink>
+              )}
+            </div>
+
+            <StreamPlayer
+              url={broadcastUrl}
+              title={
+                linkedStream?.title ||
+                `${fixture.teamOne?.name} vs ${fixture.teamTwo?.name}`
+              }
+              thumbnail={linkedStream?.thumbnail}
+              status={streamStatus}
+              platform={linkedStream?.platform}
+              autoEmbed={isLiveBroadcast}
+              showFallbackBar={true}
+            />
+          </div>
+        </section>
+      )}
+
       {/* Countdown */}
-      {fixture.status !== "Finished" && (
+      {fixture.status !== "Finished" && !isLiveBroadcast && (
         <section className="py-16">
           <div className="mx-auto max-w-7xl px-6">
             <div className="rounded-3xl bg-gradient-to-r from-amber-500 to-orange-500 p-10 text-center text-white shadow-xl">
@@ -246,7 +331,7 @@ export const MatchDetails = () => {
               <div className="space-y-5">
                 <div className="flex justify-between border-b pb-4">
                   <span className="text-slate-500">Competition</span>
-                  <span className="font-semibold">Rashid Abdalla Super Cup</span>
+                  <span className="font-semibold">Rashid Abdallah Supacup</span>
                 </div>
                 <div className="flex justify-between border-b pb-4">
                   <span className="text-slate-500">Stage</span>

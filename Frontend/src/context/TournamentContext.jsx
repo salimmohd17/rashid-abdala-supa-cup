@@ -4,6 +4,7 @@ import { teamsData as initialTeamsData } from "../data/matches/teamsData";
 import { players as initialPlayersData } from "../data/matches/players";
 import { news as initialNewsData } from "../data/news/news";
 import { gallery as initialGalleryData, videos as initialVideosData } from "../data/gallery";
+import { streamsData as initialStreamsData } from "../data/streams";
 import {
   champions as initialChampionsData,
   bestPlayers as initialBestPlayersData,
@@ -54,6 +55,12 @@ export const TournamentProvider = ({ children }) => {
   const [videosList, setVideosList] = useState(() => {
     const saved = localStorage.getItem("tournament_videos");
     return saved ? JSON.parse(saved) : initialVideosData;
+  });
+
+  // Live Streams & Replays State
+  const [streams, setStreams] = useState(() => {
+    const saved = localStorage.getItem("tournament_streams_v4");
+    return saved ? JSON.parse(saved) : initialStreamsData;
   });
 
   // Champions State
@@ -108,6 +115,10 @@ export const TournamentProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem("tournament_videos", JSON.stringify(videosList));
   }, [videosList]);
+
+  useEffect(() => {
+    localStorage.setItem("tournament_streams_v4", JSON.stringify(streams));
+  }, [streams]);
 
   useEffect(() => {
     localStorage.setItem("tournament_champions", JSON.stringify(championsList));
@@ -240,6 +251,86 @@ export const TournamentProvider = ({ children }) => {
     setVideosList(prev => prev.filter(v => v.id !== videoId));
   };
 
+  // LIVE STREAMS & REPLAYS CRUD
+  const addStream = (newStream) => {
+    const streamObj = {
+      id: Date.now(),
+      type: "Match",
+      platform: "youtube",
+      status: "Scheduled",
+      streamUrl: "",
+      replayUrl: "",
+      thumbnail: "/images/heroes/matches.jpg",
+      date: new Date().toISOString().split("T")[0],
+      time: "3:00 PM",
+      duration: "TBA",
+      venue: "Ukunda Grounds",
+      matchId: null,
+      featured: false,
+      host: "Rashid Abdallah Supacup TV",
+      ...newStream,
+    };
+    setStreams(prev => [streamObj, ...prev]);
+    return streamObj;
+  };
+
+  const updateStream = (streamId, updatedData) => {
+    setStreams(prev =>
+      prev.map(s => (s.id === streamId ? { ...s, ...updatedData } : s))
+    );
+  };
+
+  const deleteStream = (streamId) => {
+    setStreams(prev => prev.filter(s => s.id !== streamId));
+  };
+
+  const goLiveStream = (streamId) => {
+    setStreams(prev =>
+      prev.map(s =>
+        s.id === streamId ? { ...s, status: "Live", duration: "LIVE" } : s
+      )
+    );
+  };
+
+  const endStreamAndSaveReplay = (streamId, replayUrl, options = {}) => {
+    const { saveToGallery = true, duration = "Full Replay" } = options;
+    let endedStream = null;
+
+    setStreams(prev =>
+      prev.map(s => {
+        if (s.id !== streamId) return s;
+        const finalReplayUrl = (replayUrl || s.replayUrl || s.streamUrl || "").trim();
+        endedStream = {
+          ...s,
+          status: "Recorded",
+          replayUrl: finalReplayUrl,
+          streamUrl: s.streamUrl || finalReplayUrl,
+          duration: s.duration === "LIVE" ? duration : s.duration || duration,
+          endedAt: new Date().toISOString(),
+        };
+        return endedStream;
+      })
+    );
+
+    if (saveToGallery && endedStream && endedStream.replayUrl) {
+      setVideosList(prev => [
+        {
+          id: Date.now(),
+          title: endedStream.title,
+          thumbnail: endedStream.thumbnail || "/images/heroes/matches.jpg",
+          url: endedStream.replayUrl,
+          platform: endedStream.platform,
+          category: endedStream.type === "Show" ? "Show Replay" : "Full Replay",
+          date: endedStream.date,
+          duration: endedStream.duration,
+          featured: false,
+          description: endedStream.description,
+        },
+        ...prev,
+      ]);
+    }
+  };
+
   // CHAMPIONS & HONORS CRUD
   const addChampion = (champion) => {
     const champObj = {
@@ -331,6 +422,7 @@ export const TournamentProvider = ({ children }) => {
     setNewsList(initialNewsData);
     setGalleryList(initialGalleryData);
     setVideosList(initialVideosData);
+    setStreams(initialStreamsData);
     setChampionsList(initialChampionsData);
     setBestPlayersList(initialBestPlayersData);
     setGoldenBootsList(initialGoldenBootsData);
@@ -350,6 +442,7 @@ export const TournamentProvider = ({ children }) => {
         newsList,
         galleryList,
         videosList,
+        streams,
         championsList,
         bestPlayersList,
         goldenBootsList,
@@ -370,6 +463,11 @@ export const TournamentProvider = ({ children }) => {
         deleteGalleryItem,
         addVideoItem,
         deleteVideoItem,
+        addStream,
+        updateStream,
+        deleteStream,
+        goLiveStream,
+        endStreamAndSaveReplay,
         addChampion,
         deleteChampion,
         addBestPlayer,
