@@ -9,7 +9,6 @@ import gallery8 from "../assets/images/gallery/gallery8.jpg";
 import gallery9 from "../assets/images/gallery/gallery9.jpg";
 
 export const heroContent = {
-  badge: "Welcome to",
   title: "Rashid Abdala Super Cup",
   subtitle: "Where Passion Meets Glory",
   description:

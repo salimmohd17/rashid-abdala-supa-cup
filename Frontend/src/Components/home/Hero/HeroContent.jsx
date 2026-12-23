@@ -13,20 +13,7 @@ export const HeroContent = () => {
       }}
       className="space-y-8"
     >
-      {/* Tournament Badge */}
 
-      <motion.div
-        initial={{ opacity: 0, y: -25 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 0.2,
-          duration: 0.5,
-        }}
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/10 px-5 py-2 text-sm font-semibold uppercase tracking-wider text-amber-400">
-          🏆 {heroContent.badge}
-        </span>
-      </motion.div>
 
       {/* Heading */}
 
