@@ -12,6 +12,8 @@ export const Logo = ({ isScrolled }) => {
         src={logos}
         alt="Rashid Abdallah Super Cup"
         className="h-12 w-auto shrink-0 transition-transform duration-500 group-hover:rotate-2 sm:h-16"
+        decoding="async"
+        fetchPriority="high"
       />
 
       {/* Tournament Name */}

@@ -15,16 +15,24 @@ export const Navbar = () => {
   };
 
   useEffect(() => {
+    let frameId = null;
+
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      if (frameId !== null) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        setIsScrolled(window.scrollY > 50);
+        frameId = null;
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
   }, []);
 

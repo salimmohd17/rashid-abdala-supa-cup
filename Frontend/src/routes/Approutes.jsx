@@ -1,60 +1,57 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import { ScrollToTop } from "../Components/layout/Navbars";
 import PublicLayout from "../pages/layouts/PublicLayout";
-import AdminLayout from "../pages/layouts/AdminLayout";
 
-// Auth
-import Login from "../pages/auth/Login/Login";
+const AdminLayout = lazy(() => import("../pages/layouts/AdminLayout"));
+const Login = lazy(() => import("../pages/auth/Login/Login"));
 
-// Admin Subpages
-import DashboardOverview from "../pages/admin/Dashboard/DashboardOverview";
-import AdminMatches from "../pages/admin/Matches/AdminMatches";
-import AdminTeams from "../pages/admin/Teams/AdminTeams";
-import AdminStandings from "../pages/admin/Standings/AdminStandings";
-import AdminHonors from "../pages/admin/Honors/AdminHonors";
-import AdminNews from "../pages/admin/News/AdminNews";
-import AdminGallery from "../pages/admin/Gallery/AdminGallery";
-import AdminLive from "../pages/admin/Live/AdminLive";
+const DashboardOverview = lazy(() => import("../pages/admin/Dashboard/DashboardOverview"));
+const AdminMatches = lazy(() => import("../pages/admin/Matches/AdminMatches"));
+const AdminTeams = lazy(() => import("../pages/admin/Teams/AdminTeams"));
+const AdminStandings = lazy(() => import("../pages/admin/Standings/AdminStandings"));
+const AdminHonors = lazy(() => import("../pages/admin/Honors/AdminHonors"));
+const AdminNews = lazy(() => import("../pages/admin/News/AdminNews"));
+const AdminGallery = lazy(() => import("../pages/admin/Gallery/AdminGallery"));
+const AdminLive = lazy(() => import("../pages/admin/Live/AdminLive"));
 
-// Matches Components
-import {
-  Fixtures,
-  Results,
-  Teams,
-  Players,
-  Standings,
-  Statistics,
-  MatchDetails,
-  TeamDetails,
-  PlayerDetails,
-} from "../Components/matches";
+const Fixtures = lazy(() => import("../Components/matches").then((m) => ({ default: m.Fixtures })));
+const Results = lazy(() => import("../Components/matches").then((m) => ({ default: m.Results })));
+const Teams = lazy(() => import("../Components/matches").then((m) => ({ default: m.Teams })));
+const Players = lazy(() => import("../Components/matches").then((m) => ({ default: m.Players })));
+const Standings = lazy(() => import("../Components/matches").then((m) => ({ default: m.Standings })));
+const Statistics = lazy(() => import("../Components/matches").then((m) => ({ default: m.Statistics })));
+const MatchDetails = lazy(() => import("../Components/matches").then((m) => ({ default: m.MatchDetails })));
+const TeamDetails = lazy(() => import("../Components/matches").then((m) => ({ default: m.TeamDetails })));
+const PlayerDetails = lazy(() => import("../Components/matches").then((m) => ({ default: m.PlayerDetails })));
 
-// Public Pages
-import Home from "../pages/public/Home/Home";
-import Matches from "../pages/public/Matches/Matches";
+const Home = lazy(() => import("../pages/public/Home/Home"));
+const Matches = lazy(() => import("../pages/public/Matches/Matches"));
+const News = lazy(() => import("../pages/public/News/News"));
+const NewsDetails = lazy(() =>
+  import("../Components/news/NewsDetails").then((m) => ({ default: m.NewsDetails }))
+);
+const Gallery = lazy(() => import("../pages/public/Gallery/Gallery"));
+const Live = lazy(() => import("../pages/public/Live/Live"));
 
-import News from "../pages/public/News/News";
-import { NewsDetails } from "../Components/news/NewsDetails";
+const Honors = lazy(() => import("../pages/public/Honors").then((m) => ({ default: m.Honors })));
+const ChampionProfile = lazy(() => import("../pages/public/Honors").then((m) => ({ default: m.ChampionProfile })));
+const FairPlayProfile = lazy(() => import("../pages/public/Honors").then((m) => ({ default: m.FairPlayProfile })));
+const TeamOfTournamentProfile = lazy(() => import("../pages/public/Honors").then((m) => ({ default: m.TeamOfTournamentProfile })));
+const Final = lazy(() => import("../pages/public/Honors").then((m) => ({ default: m.Final })));
 
-import Gallery from "../pages/public/Gallery/Gallery";
-import Live from "../pages/public/Live/Live";
+const Sponsors = lazy(() => import("../pages/public/Sponsors/Sponsors"));
+const About = lazy(() => import("../pages/public/About/About"));
+const Contact = lazy(() => import("../pages/public/Contact/Contact"));
 
-import {
-  Honors,
-  ChampionProfile,
-  FairPlayProfile,
-  TeamOfTournamentProfile,
-  Final,
-} from "../pages/public/Honors";
-
-import Sponsors from "../pages/public/Sponsors/Sponsors";
-import About from "../pages/public/About/About";
-import Contact from "../pages/public/Contact/Contact";
+const RouteFallback = () => (
+  <div className="min-h-[40vh]" aria-hidden="true" />
+);
 
 const AppRoutes = () => {
   return (
-    <>
+    <Suspense fallback={<RouteFallback />}>
       <ScrollToTop />
       <Routes>
       {/* Auth Page */}
@@ -118,7 +115,7 @@ const AppRoutes = () => {
         <Route path="contact" element={<Contact />} />
       </Route>
       </Routes>
-    </>
+    </Suspense>
   );
 };
 

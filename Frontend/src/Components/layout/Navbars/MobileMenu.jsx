@@ -57,30 +57,31 @@ export const MobileMenu = ({
             ? "translate-x-0"
             : "translate-x-full"
         }`}
+        aria-hidden={!isMenuOpen}
       >
         {/* Header */}
 
-        <div className="flex items-center justify-between border-b border-slate-200 p-5 sm:p-6">
+        {isMenuOpen && (
+          <>
+            <div className="flex items-center justify-between border-b border-slate-200 p-5 sm:p-6">
+              <Logo isScrolled={true} />
 
-          <Logo isScrolled={true} />
+              <button
+                onClick={handleMenuToggle}
+                aria-label="Close Menu"
+                className="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100"
+              >
+                <HiXMark size={28} />
+              </button>
+            </div>
 
-          <button
-            onClick={handleMenuToggle}
-            aria-label="Close Menu"
-            className="rounded-lg p-2 text-slate-700 transition hover:bg-slate-100"
-          >
-            <HiXMark size={28} />
-          </button>
-
-        </div>
-
-        {/* Navigation */}
-
-        <NavLinks
-          className="flex flex-1 flex-col gap-4 overflow-y-auto p-6 sm:gap-6 sm:p-8"
-          onLinkClick={handleMenuToggle}
-          isScrolled={true}
-        />
+            <NavLinks
+              className="flex flex-1 flex-col gap-4 overflow-y-auto p-6 sm:gap-6 sm:p-8"
+              onLinkClick={handleMenuToggle}
+              isScrolled={true}
+            />
+          </>
+        )}
 
       </aside>
     </div>
